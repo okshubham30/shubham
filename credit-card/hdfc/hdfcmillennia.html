@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HDFC Millennia | CreditVerse</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#080e19;
+  --surface:#101a2a;
+  --surface2:#162338;
+  --blue:#16c8ff;
+  --text:#f3f7ff;
+  --muted:#91a1b8;
+  --border:rgba(255,255,255,.09);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:25px;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  width:500px;
+  height:500px;
+  background:#007bff;
+  filter:blur(180px);
+  opacity:.10;
+  top:-220px;
+  right:-150px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+button {font:inherit;cursor:pointer}
+
+.container {
+  max-width:1120px;
+  margin:auto;
+  padding:0 22px;
+}
+
+/* HERO */
+
+.hero {
+  padding:90px 0 55px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:55px;
+}
+
+.pill {
+  display:inline-block;
+  color:var(--blue);
+  background:#16c8ff12;
+  border:1px solid #16c8ff40;
+  border-radius:30px;
+  padding:9px 14px;
+  font-size:11px;
+  margin-bottom:22px;
+}
+
+.hero h1 {
+  font-size:clamp(38px,5vw,62px);
+  line-height:1.13;
+  letter-spacing:-2.5px;
+  margin-bottom:20px;
+}
+
+.hero h1 span {color:var(--blue)}
+
+.hero p {
+  color:var(--muted);
+  line-height:1.9;
+  font-size:14px;
+  max-width:490px;
+}
+
+.hero-buttons {
+  display:flex;
+  gap:12px;
+  margin-top:27px;
+  flex-wrap:wrap;
+}
+
+.primary,.secondary {
+  padding:14px 19px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.primary {
+  background:var(--blue);
+  color:#06131d;
+}
+
+.secondary {
+  border:1px solid var(--border);
+  color:white;
+}
+
+.primary:hover,.secondary:hover {
+  transform:translateY(-4px);
+}
+
+/* CARD IMAGE */
+
+.visual {
+  background:radial-gradient(circle,#123c60,#0c1728 70%);
+  border:1px solid var(--border);
+  border-radius:23px;
+  min-height:330px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px;
+  overflow:hidden;
+  position:relative;
+}
+
+.visual:before {
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  background:var(--blue);
+  filter:blur(100px);
+  opacity:.18;
+}
+
+.card-image {
+  width:100%;
+  max-width:410px;
+  position:relative;
+  z-index:2;
+  animation:cardFloat 4s ease-in-out infinite;
+}
+
+.card-image img {
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:contain;
+  filter:drop-shadow(0 25px 30px #0009);
+  transition:.4s;
+}
+
+.card-image img:hover {
+  transform:scale(1.06) rotate(-2deg);
+}
+
+@keyframes cardFloat {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-13px)}
+}
+
+/* QUICK STATS */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin:20px 0 65px;
+}
+
+.stat {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:21px;
+  transition:.3s;
+}
+
+.stat:hover {
+  border-color:var(--blue);
+  transform:translateY(-5px);
+}
+
+.stat small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.stat h2 {
+  font-size:25px;
+  margin-top:10px;
+}
+
+.stat h2 span {color:var(--blue)}
+
+/* SECTIONS */
+
+.section {margin:65px 0}
+
+.section-head {margin-bottom:25px}
+
+.section-head small {
+  color:var(--blue);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.section-head h2 {
+  font-size:28px;
+  margin-top:9px;
+  letter-spacing:-.7px;
+}
+
+.section-head p {
+  font-size:13px;
+  color:var(--muted);
+  margin-top:10px;
+  line-height:1.7;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.panel {
+  background:linear-gradient(145deg,#111d2f,#0e1827);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:23px;
+  transition:.3s;
+}
+
+.panel:hover {border-color:#16c8ff66}
+
+.panel h3 {
+  font-size:15px;
+  margin-bottom:15px;
+}
+
+.panel p,.panel li {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.panel ul {padding-left:18px}
+
+.icon {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  background:#16c8ff13;
+  border-radius:10px;
+  margin-bottom:15px;
+  font-size:18px;
+}
+
+.highlight {
+  background:#16c8ff0d;
+  border:1px solid #16c8ff35;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+}
+
+.highlight p {color:#d4e5f3}
+
+/* MERCHANTS */
+
+.merchant-list {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.merchant {
+  background:#1b2a40;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:11px;
+  color:#d7e6f6;
+}
+
+/* TABLE */
+
+.table-wrap {overflow-x:auto}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:420px;
+}
+
+th,td {
+  text-align:left;
+  padding:14px;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+
+th {
+  color:var(--blue);
+  background:#16c8ff09;
+}
+
+td {color:#c5d1e0}
+
+/* ELIGIBILITY */
+
+.eligibility {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.eligibility .panel {background:#142237}
+
+/* CALCULATOR */
+
+.calculator {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.calc-input {
+  background:#0b1422;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+}
+
+.calc-input label {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+
+.calc-input input {
+  width:100%;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid #34465d;
+  outline:none;
+  color:white;
+  padding:8px 0;
+  font-size:21px;
+}
+
+.result {
+  background:linear-gradient(135deg,#0e4663,#10243c);
+  padding:25px;
+  border-radius:13px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.result small {color:#b7d8e9}
+
+.result h2 {
+  font-size:34px;
+  margin-top:10px;
+  color:white;
+}
+
+.result p {
+  font-size:11px;
+  color:#b7d8e9;
+  margin-top:8px;
+}
+
+/* VERDICT */
+
+.verdict {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+
+.verdict .panel h3 {color:var(--blue)}
+
+/* QUOTE */
+
+.quote {
+  text-align:center;
+  background:linear-gradient(120deg,#10283e,#14213b);
+  padding:45px 22px;
+  border-radius:17px;
+  border:1px solid var(--border);
+}
+
+.quote h2 {
+  font-size:clamp(19px,3vw,28px);
+  line-height:1.6;
+}
+
+.quote span {color:var(--blue)}
+
+.quote p {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:17px;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top:80px;
+  padding:35px 15px;
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+  line-height:2;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.logo span {color:var(--blue)}
+
+.print-btn {
+  margin-top:20px;
+  background:var(--blue);
+  color:#06131d;
+  border:0;
+  padding:12px 20px;
+  border-radius:9px;
+  font-weight:700;
+  font-size:12px;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(22px);
+  transition:.7s;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+  .hero {
+    grid-template-columns:1fr;
+    gap:28px;
+    padding-top:55px;
+  }
+
+  .visual {min-height:260px}
+
+  .stats {grid-template-columns:repeat(2,1fr)}
+
+  .grid {grid-template-columns:1fr}
+
+  .calculator {grid-template-columns:1fr}
+
+  .eligibility {grid-template-columns:1fr}
+
+  .verdict {grid-template-columns:1fr}
+
+  .section {margin:48px 0}
+
+  .hero h1 {letter-spacing:-1.5px}
+}
+
+@media print {
+  body {
+    background:white;
+    color:#111;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  .hero-buttons,.print-btn {display:none}
+
+  .panel,.stat,.visual {
+    break-inside:avoid;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="overview">
+
+  <div>
+    <div class="pill">✦ PREMIUM CREDIT CARD GUIDE · 2026</div>
+
+    <h1>HDFC<br><span>Millennia.</span></h1>
+
+    <p>
+      A cashback-focused credit card designed for online shoppers.
+      Explore its cashback structure, fees, eligibility, rewards and benefits.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#cashback" class="primary">Explore Benefits ↗</a>
+      <a href="#verdict" class="secondary">Final Verdict</a>
+    </div>
+  </div>
+
+  <div class="visual">
+    <div class="card-image">
+      <!-- CHANGE THIS IMAGE PATH TO YOUR CARD IMAGE -->
+      <img src="../images/hdfc-millennia.png"
+           alt="HDFC Millennia Credit Card">
+    </div>
+  </div>
+
+</section>
+
+<!-- QUICK STATS -->
+
+<div class="stats reveal">
+
+  <div class="stat">
+    <small>ONLINE CASHBACK</small>
+    <h2>5<span>%</span></h2>
+  </div>
+
+  <div class="stat">
+    <small>OTHER ELIGIBLE SPENDS</small>
+    <h2>1<span>%</span></h2>
+  </div>
+
+  <div class="stat">
+    <small>JOINING FEE</small>
+    <h2>₹1,000</h2>
+  </div>
+
+  <div class="stat">
+    <small>RENEWAL WAIVER</small>
+    <h2>₹1 Lakh</h2>
+  </div>
+
+</div>
+
+<!-- CASHBACK -->
+
+<section class="section reveal" id="cashback">
+
+  <div class="section-head">
+    <small>01 / REWARDS</small>
+    <h2>Cashback & Rewards</h2>
+    <p>Two cashback categories with separate monthly limits.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="panel">
+      <div class="icon">⚡</div>
+      <h3>5% Cashback</h3>
+      <h2 style="color:var(--blue);font-size:35px">5%</h2>
+      <p>On eligible purchases at 10 selected online merchants.</p>
+      <div class="highlight">
+        <p>Maximum 1,000 CashPoints per calendar month.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="icon">💳</div>
+      <h3>1% Cashback</h3>
+      <h2 style="color:var(--blue);font-size:35px">1%</h2>
+      <p>On other eligible retail transactions.</p>
+      <div class="highlight">
+        <p>Maximum 1,000 CashPoints per calendar month.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+
+    <h3>5% Eligible Merchant List</h3>
+
+    <div class="merchant-list">
+      <span class="merchant">Amazon</span>
+      <span class="merchant">Flipkart</span>
+      <span class="merchant">Swiggy</span>
+      <span class="merchant">Zomato</span>
+      <span class="merchant">Myntra</span>
+      <span class="merchant">Uber</span>
+      <span class="merchant">BookMyShow</span>
+      <span class="merchant">Cult.fit</span>
+      <span class="merchant">Sony LIV</span>
+      <span class="merchant">Tata CLiQ</span>
+    </div>
+
+    <p style="margin-top:15px">
+      EMI, fuel, rent, wallet loads and other excluded transactions
+      do not qualify. Merchant ID mapping also matters.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ELIGIBILITY -->
+
+<section class="section reveal" id="eligibility">
+
+  <div class="section-head">
+    <small>02 / APPLICATION</small>
+    <h2>Eligibility & Documents</h2>
+    <p>Published card-specific eligibility criteria.</p>
+  </div>
+
+  <div class="eligibility">
+
+    <div class="panel">
+      <div class="icon">👨‍💼</div>
+      <h3>Salaried Applicants</h3>
+      <p>Age: 21–40 years</p>
+      <p>Net monthly income: Above ₹35,000</p>
+    </div>
+
+    <div class="panel">
+      <div class="icon">💼</div>
+      <h3>Self-Employed</h3>
+      <p>Age: 21–40 years</p>
+      <p>Annual ITR: Above ₹6 lakh</p>
+    </div>
+
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+
+    <h3>Required Documents</h3>
+
+    <div class="grid">
+      <p>✓ PAN / Identity Proof</p>
+      <p>✓ Address Proof</p>
+      <p>✓ Salary Slips / Form 16</p>
+      <p>✓ Bank Statements / ITR</p>
+    </div>
+
+    <div class="highlight">
+      <p>Final approval depends on HDFC Bank's internal verification and credit checks.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FEES -->
+
+<section class="section reveal" id="fees">
+
+  <div class="section-head">
+    <small>03 / CHARGES</small>
+    <h2>Fees & Charges</h2>
+  </div>
+
+  <div class="panel table-wrap">
+
+    <table>
+      <tr>
+        <th>Particulars</th>
+        <th>Charges</th>
+      </tr>
+
+      <tr>
+        <td>Joining Fee</td>
+        <td>₹1,000 + GST</td>
+      </tr>
+
+      <tr>
+        <td>Renewal Fee</td>
+        <td>₹1,000 + GST</td>
+      </tr>
+
+      <tr>
+        <td>Fee with 18% GST</td>
+        <td>₹1,180</td>
+      </tr>
+
+      <tr>
+        <td>Renewal Fee Waiver</td>
+        <td>₹1,00,000 annual spend</td>
+      </tr>
+    </table>
+
+    <div class="highlight">
+      <p>
+        Renewal fee waiver is subject to the applicable annual
+        spending condition. Do not assume the joining fee is waived.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- REDEMPTION -->
+
+<section class="section reveal" id="redemption">
+
+  <div class="section-head">
+    <small>04 / CASHPOINTS</small>
+    <h2>Redemption Details</h2>
+    <p>Important CashPoints redemption information.</p>
+  </div>
+
+  <div class="stats" style="margin-bottom:0">
+
+    <div class="stat">
+      <small>POINT VALUE</small>
+      <h2>₹1</h2>
+    </div>
+
+    <div class="stat">
+      <small>MINIMUM REDEMPTION</small>
+      <h2>500</h2>
+    </div>
+
+    <div class="stat">
+      <small>MONTHLY CAP</small>
+      <h2>3,000</h2>
+    </div>
+
+    <div class="stat">
+      <small>EXPIRY</small>
+      <h2>2 Years</h2>
+    </div>
+
+  </div>
+
+  <div class="highlight">
+    <p>
+      CashPoints are generally posted in the first week of the
+      following month and redeemed against the card statement,
+      not transferred to a bank account.
+    </p>
+  </div>
+
+</section>
+
+<!-- MILESTONE -->
+
+<section class="section reveal" id="benefits">
+
+  <div class="section-head">
+    <small>05 / EXTRA BENEFITS</small>
+    <h2>Milestones & Other Benefits</h2>
+  </div>
+
+  <div class="panel">
+
+    <h3>Quarterly Milestone</h3>
+
+    <h2 style="font-size:32px;color:var(--blue)">₹1,00,000</h2>
+
+    <p>Net eligible spending in one calendar quarter.</p>
+
+    <div class="grid" style="margin-top:15px">
+
+      <div class="panel">
+        <h3>₹1,000</h3>
+        <p>Gift Voucher</p>
+      </div>
+
+      <div class="panel">
+        <h3>1 Voucher</h3>
+        <p>Domestic Lounge Access</p>
+      </div>
+
+    </div>
+
+    <div class="highlight">
+      <p>Choose either the gift voucher or lounge access voucher, not both.</p>
+    </div>
+
+  </div>
+
+  <div class="grid" style="margin-top:15px">
+
+    <div class="panel">
+      <div class="icon">⛽</div>
+      <h3>Fuel Surcharge</h3>
+      <p>1% waiver on eligible transactions from ₹400–₹5,000.
+      Maximum ₹250 per statement cycle.</p>
+    </div>
+
+    <div class="panel">
+      <div class="icon">🍽️</div>
+      <h3>Dining</h3>
+      <p>10% additional discount on Swiggy Dineout, subject to terms.</p>
+    </div>
+
+    <div class="panel">
+      <div class="icon">📅</div>
+      <h3>Interest-Free Period</h3>
+      <p>Up to 50 days, depending on billing cycle and payment conditions.</p>
+    </div>
+
+    <div class="panel">
+      <div class="icon">📱</div>
+      <h3>Card Management</h3>
+      <p>HDFC App, NetBanking, MyCards and other servicing channels.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="section reveal" id="calculator">
+
+  <div class="section-head">
+    <small>06 / CALCULATOR</small>
+    <h2>Calculate Your Cashback</h2>
+    <p>Estimate monthly cashback on eligible purchases, subject to category limits.</p>
+  </div>
+
+  <div class="panel calculator">
+
+    <div>
+
+      <div class="calc-input">
+        <label>Eligible 5% Merchant Spending (₹)</label>
+        <input type="number" id="spend5" value="10000" min="0">
+      </div>
+
+      <div class="calc-input" style="margin-top:12px">
+        <label>Other Eligible Spending (₹)</label>
+        <input type="number" id="spend1" value="10000" min="0">
+      </div>
+
+    </div>
+
+    <div class="result">
+      <small>ESTIMATED MONTHLY CASHBACK</small>
+      <h2 id="total">₹600</h2>
+      <p id="breakdown">5%: ₹500 · 1%: ₹100</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SMART USAGE -->
+
+<section class="section reveal" id="smart">
+
+  <div class="section-head">
+    <small>07 / FINANCIAL DISCIPLINE</small>
+    <h2>Smart Credit Card Rules</h2>
+  </div>
+
+  <div class="grid">
+
+    <div class="panel">
+      <h3>✓ Always Do</h3>
+      <ul>
+        <li>Pay Total Amount Due.</li>
+        <li>Pay before due date.</li>
+        <li>Keep utilisation low.</li>
+        <li>Check monthly statements.</li>
+        <li>Redeem points before expiry.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>✕ Avoid</h3>
+      <ul>
+        <li>Paying only Minimum Amount Due.</li>
+        <li>Unnecessary purchases for rewards.</li>
+        <li>Cash withdrawals.</li>
+        <li>Sharing OTP, PIN or CVV.</li>
+        <li>Assuming all online spends qualify.</li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FINAL VERDICT -->
+
+<section class="section reveal" id="verdict">
+
+  <div class="section-head">
+    <small>08 / FINAL ANALYSIS</small>
+    <h2>Is This Card Worth It?</h2>
+  </div>
+
+  <div class="verdict">
+
+    <div class="panel">
+      <div class="icon">👍</div>
+      <h3>Good For</h3>
+      <p>
+        People who regularly shop at eligible online merchants
+        and pay their full bills.
+      </p>
+    </div>
+
+    <div class="panel">
+      <div class="icon">⚠️</div>
+      <h3>Less Suitable For</h3>
+      <p>
+        People with mostly excluded spending or those who
+        carry outstanding balances.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- QUOTE -->
+
+<section class="section reveal">
+
+  <div class="quote">
+    <h2>
+      "A credit card is a financial tool,<br>
+      <span>not extra income.</span>"
+    </h2>
+
+    <p>— CREDITVERSE FINANCIAL WISDOM</p>
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h2 class="logo">CREDIT<span>VERSE.</span></h2>
+
+  <p>Learn Smart. Spend Smart. Stay Financially Strong.</p>
+
+  <p>Independent educational guide · Research checked 05 December 2026.</p>
+
+  <p>Always verify current fees and terms with the issuing bank.</p>
+
+  <button class="print-btn" onclick="window.print()">
+    ↓ Save Guide as PDF
+  </button>
+
+  <p style="margin-top:20px">
+    © 2026 CreditVerse. All Rights Reserved.
+  </p>
+
+</footer>
+
+<script>
+
+// CASHBACK CALCULATOR
+
+const spend5 = document.getElementById('spend5');
+const spend1 = document.getElementById('spend1');
+
+function calculate() {
+
+  const a = Math.max(0,Number(spend5.value)||0);
+  const b = Math.max(0,Number(spend1.value)||0);
+
+  const cash5 = Math.min(a*.05,1000);
+  const cash1 = Math.min(b*.01,1000);
+
+  const total = cash5+cash1;
+
+  document.getElementById('total').textContent =
+    '₹'+total.toLocaleString('en-IN',{
+      maximumFractionDigits:2
+    });
+
+  document.getElementById('breakdown').textContent =
+    `5%: ₹${cash5.toFixed(2)} · 1%: ₹${cash1.toFixed(2)}`;
+
+}
+
+spend5.addEventListener('input',calculate);
+spend1.addEventListener('input',calculate);
+
+calculate();
+
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+
+  });
+
+},{threshold:.08});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>

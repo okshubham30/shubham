@@ -1,0 +1,1280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CheQ AU Credit Card | CreditVerse</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#080e19;
+ --surface:#101a2a;
+ --surface2:#162338;
+ --blue:#16c8ff;
+ --text:#f3f7ff;
+ --muted:#91a1b8;
+ --border:rgba(255,255,255,.09);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth;scroll-padding-top:25px}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,sans-serif;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ width:500px;height:500px;
+ background:#007bff;
+ filter:blur(180px);
+ opacity:.10;
+ top:-220px;right:-150px;
+ pointer-events:none;
+ z-index:-1;
+}
+
+.container{
+ max-width:1120px;
+ margin:auto;
+ padding:0 22px;
+}
+
+/* HERO */
+
+.hero{
+ padding:90px 0 55px;
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ align-items:center;
+ gap:55px;
+}
+
+.pill{
+ display:inline-block;
+ color:var(--blue);
+ background:#16c8ff12;
+ border:1px solid #16c8ff40;
+ border-radius:30px;
+ padding:9px 14px;
+ font-size:11px;
+ margin-bottom:22px;
+}
+
+.hero h1{
+ font-size:clamp(38px,5vw,62px);
+ line-height:1.13;
+ letter-spacing:-2.5px;
+ margin-bottom:20px;
+}
+
+.hero h1 span{color:var(--blue)}
+
+.hero p{
+ color:var(--muted);
+ line-height:1.9;
+ font-size:14px;
+ max-width:490px;
+}
+
+.hero-buttons{
+ display:flex;
+ gap:12px;
+ margin-top:27px;
+ flex-wrap:wrap;
+}
+
+.primary,.secondary{
+ padding:14px 19px;
+ border-radius:9px;
+ font-size:12px;
+ font-weight:700;
+ text-decoration:none;
+ transition:.3s;
+}
+
+.primary{background:var(--blue);color:#06131d}
+.secondary{border:1px solid var(--border);color:white}
+
+.primary:hover,.secondary:hover{transform:translateY(-4px)}
+
+/* CARD IMAGE */
+
+.visual{
+ background:radial-gradient(circle,#123c60,#0c1728 70%);
+ border:1px solid var(--border);
+ border-radius:23px;
+ min-height:330px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:35px;
+ overflow:hidden;
+ position:relative;
+}
+
+.visual:before{
+ content:"";
+ position:absolute;
+ width:220px;height:220px;
+ background:var(--blue);
+ filter:blur(100px);
+ opacity:.18;
+}
+
+.card-image{
+ width:100%;
+ max-width:410px;
+ position:relative;
+ z-index:2;
+ animation:cardFloat 4s ease-in-out infinite;
+}
+
+.card-image img{
+ width:100%;
+ height:auto;
+ display:block;
+ object-fit:contain;
+ filter:drop-shadow(0 25px 30px #0009);
+ transition:.4s;
+}
+
+.card-image img:hover{transform:scale(1.06) rotate(-2deg)}
+
+@keyframes cardFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-13px)}
+}
+
+/* STATS */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+ margin:20px 0 65px;
+}
+
+.stat{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:21px;
+ transition:.3s;
+}
+
+.stat:hover{
+ border-color:var(--blue);
+ transform:translateY(-5px);
+}
+
+.stat small{color:var(--muted);font-size:11px}
+.stat h2{font-size:25px;margin-top:10px}
+.stat h2 span{color:var(--blue)}
+
+/* SECTIONS */
+
+.section{margin:65px 0}
+
+.section-head{margin-bottom:25px}
+
+.section-head small{
+ color:var(--blue);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+
+.section-head h2{
+ font-size:28px;
+ margin-top:9px;
+ letter-spacing:-.7px;
+}
+
+.section-head p{
+ font-size:13px;
+ color:var(--muted);
+ margin-top:10px;
+ line-height:1.7;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+
+.panel{
+ background:linear-gradient(145deg,#111d2f,#0e1827);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:23px;
+ transition:.3s;
+}
+
+.panel:hover{border-color:#16c8ff66}
+
+.panel h3{font-size:15px;margin-bottom:15px}
+
+.panel p,.panel li{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.panel ul{padding-left:18px}
+
+.icon{
+ width:38px;height:38px;
+ display:grid;
+ place-items:center;
+ background:#16c8ff13;
+ border-radius:10px;
+ margin-bottom:15px;
+ font-size:18px;
+}
+
+.highlight{
+ background:#16c8ff0d;
+ border:1px solid #16c8ff35;
+ padding:15px;
+ border-radius:10px;
+ margin-top:15px;
+}
+
+.highlight p{color:#d4e5f3}
+
+/* MERCHANTS */
+
+.merchant-list{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:15px;
+}
+
+.merchant{
+ background:#1b2a40;
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:9px 12px;
+ font-size:11px;
+ color:#d7e6f6;
+}
+
+/* TABLE */
+
+.table-wrap{overflow-x:auto}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:440px;
+}
+
+th,td{
+ text-align:left;
+ padding:14px;
+ border-bottom:1px solid var(--border);
+ font-size:12px;
+ vertical-align:top;
+}
+
+th{color:var(--blue);background:#16c8ff09}
+td{color:#c5d1e0}
+
+/* ELIGIBILITY */
+
+.eligibility{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+/* CALCULATOR */
+
+.calculator{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+
+.calc-input{
+ background:#0b1422;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:16px;
+ margin-bottom:12px;
+}
+
+.calc-input label{
+ display:block;
+ font-size:11px;
+ color:var(--muted);
+ margin-bottom:12px;
+}
+
+.calc-input input,.calc-input select{
+ width:100%;
+ background:transparent;
+ border:0;
+ border-bottom:1px solid #34465d;
+ outline:none;
+ color:white;
+ padding:8px 0;
+ font-size:19px;
+}
+
+.calc-input select option{
+ background:#101a2a;
+ color:white;
+}
+
+.result{
+ background:linear-gradient(135deg,#0e4663,#10243c);
+ padding:25px;
+ border-radius:13px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+
+.result small{color:#b7d8e9}
+.result h2{font-size:34px;margin-top:10px;color:white}
+.result p{font-size:11px;color:#b7d8e9;margin-top:8px}
+
+/* VERDICT */
+
+.verdict{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
+}
+
+.verdict .panel h3{color:var(--blue)}
+
+/* QUOTE */
+
+.quote{
+ text-align:center;
+ background:linear-gradient(120deg,#10283e,#14213b);
+ padding:45px 22px;
+ border-radius:17px;
+ border:1px solid var(--border);
+}
+
+.quote h2{
+ font-size:clamp(19px,3vw,28px);
+ line-height:1.6;
+}
+
+.quote span{color:var(--blue)}
+.quote p{font-size:11px;color:var(--muted);margin-top:17px}
+
+/* FOOTER */
+
+footer{
+ margin-top:80px;
+ padding:35px 15px;
+ text-align:center;
+ border-top:1px solid var(--border);
+ color:var(--muted);
+ font-size:11px;
+ line-height:2;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:800;
+ letter-spacing:-1px;
+}
+
+.logo span{color:var(--blue)}
+
+.print-btn{
+ margin-top:20px;
+ background:var(--blue);
+ color:#06131d;
+ border:0;
+ padding:12px 20px;
+ border-radius:9px;
+ font-weight:700;
+ font-size:12px;
+ cursor:pointer;
+}
+
+/* ANIMATION */
+
+.reveal{
+ opacity:0;
+ transform:translateY(22px);
+ transition:.7s;
+}
+
+.reveal.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px){
+ .hero{
+  grid-template-columns:1fr;
+  gap:28px;
+  padding-top:55px;
+ }
+ .visual{min-height:260px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+ .calculator{grid-template-columns:1fr}
+ .eligibility{grid-template-columns:1fr}
+ .verdict{grid-template-columns:1fr}
+ .section{margin:48px 0}
+ .hero h1{letter-spacing:-1.5px}
+}
+
+@media print{
+ body{
+  background:white;
+  color:#111;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+ }
+ .hero-buttons,.print-btn{display:none}
+ .panel,.stat,.visual{break-inside:avoid}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<!-- HERO -->
+
+<section class="hero" id="overview">
+
+ <div>
+  <div class="pill">✦ PREMIUM CREDIT CARD GUIDE · 2026</div>
+
+  <h1>CheQ AU<br><span>Credit Card.</span></h1>
+
+  <p>
+   A co-branded credit card by AU Small Finance Bank
+   and CheQ, offering Visa + RuPay networks,
+   accelerated rewards and CheQ Points.
+  </p>
+
+  <div class="hero-buttons">
+   <a href="#rewards" class="primary">Explore Rewards ↗</a>
+   <a href="#verdict" class="secondary">Final Verdict</a>
+  </div>
+ </div>
+
+ <div class="visual">
+  <div class="card-image">
+   <!-- ADD YOUR CHEQ AU CARD IMAGE HERE -->
+   <img src="../images/cheq.png"
+        alt="CheQ AU Credit Card">
+  </div>
+ </div>
+
+</section>
+
+<!-- QUICK STATS -->
+
+<div class="stats reveal">
+
+ <div class="stat">
+  <small>PARTNER REWARDS</small>
+  <h2>12<span>%</span></h2>
+ </div>
+
+ <div class="stat">
+  <small>OTHER CATEGORIES</small>
+  <h2>5<span>%</span></h2>
+ </div>
+
+ <div class="stat">
+  <small>JOINING FEE</small>
+  <h2>₹0</h2>
+ </div>
+
+ <div class="stat">
+  <small>ANNUAL FEE</small>
+  <h2>₹0</h2>
+ </div>
+
+</div>
+
+<!-- OVERVIEW -->
+
+<section class="section reveal">
+
+ <div class="section-head">
+  <small>01 / CARD OVERVIEW</small>
+  <h2>Meet CheQ AU Credit Card</h2>
+  <p>Two payment networks. One shared credit account.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <div class="icon">🏦</div>
+   <h3>Issuing Bank</h3>
+   <p>AU Small Finance Bank</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🤝</div>
+   <h3>Co-brand Partner</h3>
+   <p>CheQ – app, onboarding and rewards experience.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">💳</div>
+   <h3>Card Networks</h3>
+   <p>Visa + RuPay under one common credit account and limit.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🎁</div>
+   <h3>Welcome Benefit</h3>
+   <p>EazyDiner Prime membership valued at ₹695, subject to conditions.</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p>AU Bank makes credit decisions, determines the credit limit, issues statements and handles core card operations.</p>
+ </div>
+
+</section>
+
+<!-- REWARDS -->
+
+<section class="section reveal" id="rewards">
+
+ <div class="section-head">
+  <small>02 / REWARD STRUCTURE</small>
+  <h2>Earn CheQ Points</h2>
+  <p>Different reward rates for different eligible transaction categories.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <div class="icon">🔥</div>
+   <h3>Partner Brand Rewards</h3>
+   <h2 style="font-size:35px;color:var(--blue)">12%</h2>
+   <p>24 CheQ Points per ₹200 eligible spend.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🛍️</div>
+   <h3>Selected Categories</h3>
+   <h2 style="font-size:35px;color:var(--blue)">5%</h2>
+   <p>10 CheQ Points per ₹200 eligible spend.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">📱</div>
+   <h3>RuPay UPI via CheQ</h3>
+   <h2 style="font-size:35px;color:var(--blue)">2.5%</h2>
+   <p>5 CheQ Points per ₹200 eligible spend.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">💳</div>
+   <h3>Base Rewards</h3>
+   <h2 style="font-size:35px;color:var(--blue)">1%</h2>
+   <p>2 CheQ Points per ₹200 eligible spend.</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p><b>Important:</b> Minimum transaction value is ₹200. Points are calculated in blocks of ₹200. For example, an eligible ₹270 transaction at 1% earns 2 points, not 2.7 points.</p>
+ </div>
+
+ <div class="panel" style="margin-top:15px">
+
+  <h3>Promoted Partner Brands & Categories</h3>
+
+  <div class="merchant-list">
+   <span class="merchant">Amazon</span>
+   <span class="merchant">Flipkart</span>
+   <span class="merchant">Zomato</span>
+   <span class="merchant">BigBasket</span>
+   <span class="merchant">Apple via Unicorn</span>
+   <span class="merchant">CheQ Travel</span>
+   <span class="merchant">Utility Bills via CheQ</span>
+  </div>
+
+  <p style="margin-top:15px">
+   Actual reward eligibility depends on merchant ID, MCC, card network and current partner terms.
+  </p>
+
+ </div>
+
+</section>
+
+<!-- VISA VS RUPAY -->
+
+<section class="section reveal" id="networks">
+
+ <div class="section-head">
+  <small>03 / CARD NETWORKS</small>
+  <h2>Visa vs RuPay</h2>
+  <p>Understand the purpose of both cards.</p>
+ </div>
+
+ <div class="panel table-wrap">
+
+  <table>
+   <tr>
+    <th>Visa</th>
+    <th>RuPay</th>
+   </tr>
+
+   <tr>
+    <td>Online and physical merchant acceptance where Visa is supported.</td>
+    <td>Domestic merchant acceptance and eligible UPI linking.</td>
+   </tr>
+
+   <tr>
+    <td>12% partner rewards on eligible Visa transactions.</td>
+    <td>Partner reward treatment depends on transaction channel.</td>
+   </tr>
+
+   <tr>
+    <td>Classic Visa has no separate fee under published terms.</td>
+    <td>No separate joining or annual fee listed.</td>
+   </tr>
+
+   <tr>
+    <td>Optional LED Visa costs ₹999 + GST once.</td>
+    <td>Useful for eligible RuPay UPI transactions through CheQ UPI.</td>
+   </tr>
+  </table>
+
+ </div>
+
+ <div class="highlight">
+  <p>Both cards share one credit account and credit limit. RuPay POS/e-commerce partner transactions may earn base 1% rather than the 12% partner rate. Other third-party UPI apps do not qualify for the specified accelerated partner reward.</p>
+ </div>
+
+</section>
+
+<!-- REWARD CAP -->
+
+<section class="section reveal" id="cap">
+
+ <div class="section-head">
+  <small>04 / REWARD LIMIT</small>
+  <h2>12,000 Points Accelerated Cap</h2>
+  <p>The 12% and 5% reward categories share one combined cap.</p>
+ </div>
+
+ <div class="panel">
+
+  <h2 style="font-size:38px;color:var(--blue)">12,000 Points</h2>
+  <p>Maximum combined accelerated rewards per statement cycle across the 12% and 5% categories.</p>
+
+  <div class="highlight">
+   <p>It is NOT 12,000 points for each category separately.</p>
+  </div>
+
+  <div class="grid" style="margin-top:15px">
+
+   <div class="panel">
+    <h3>After Accelerated Cap</h3>
+    <p>Eligible spends continue earning applicable 2.5% CheQ UPI or 1% base rewards.</p>
+   </div>
+
+   <div class="panel">
+    <h3>Base Reward Cap</h3>
+    <p>AU Bank's published FAQ says base rewards have no monthly or annual cap.</p>
+   </div>
+
+  </div>
+
+  <p style="margin-top:15px">
+   Cap is measured per statement cycle, not necessarily per calendar month.
+  </p>
+
+ </div>
+
+</section>
+
+<!-- REDEMPTION -->
+
+<section class="section reveal" id="redemption">
+
+ <div class="section-head">
+  <small>05 / POINT REDEMPTION</small>
+  <h2>What Are CheQ Points Worth?</h2>
+  <p>Redemption value depends on how you use your points.</p>
+ </div>
+
+ <div class="panel table-wrap">
+
+  <table>
+   <tr>
+    <th>Redemption Option</th>
+    <th>Conversion Value</th>
+   </tr>
+
+   <tr>
+    <td>Flights & Hotels via CheQ Travel</td>
+    <td>2 Points = ₹1</td>
+   </tr>
+
+   <tr>
+    <td>Top Brand Gift Cards</td>
+    <td>2 Points = ₹1</td>
+   </tr>
+
+   <tr>
+    <td>Bill Payments via CheQ</td>
+    <td>4 Points = ₹1</td>
+   </tr>
+
+   <tr>
+    <td>Cash / Bank Transfer</td>
+    <td>Not permitted</td>
+   </tr>
+  </table>
+
+ </div>
+
+ <div class="grid" style="margin-top:15px">
+
+  <div class="panel">
+   <div class="icon">✈️</div>
+   <h3>Travel / Gift Cards</h3>
+   <h2 style="color:var(--blue);font-size:28px">₹500</h2>
+   <p>Value of 1,000 CheQ Points.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🧾</div>
+   <h3>Bill Payments</h3>
+   <h2 style="color:var(--blue);font-size:28px">₹250</h2>
+   <p>Value of 1,000 CheQ Points.</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p>The advertised 12% earn rate is not 12% cash back. At bill-payment redemption, it represents an effective 3% value; at 2 Points = ₹1, it represents 6%, before exclusions and caps.</p>
+ </div>
+
+ <div class="panel" style="margin-top:15px">
+  <h3>Point Validity</h3>
+  <p>CheQ Points are valid for 2 years from issuance/credit. On card cancellation, the terms provide a limited 30-day redemption window. Points cannot be transferred or converted into cash.</p>
+ </div>
+
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="section reveal" id="calculator">
+
+ <div class="section-head">
+  <small>06 / REWARD CALCULATOR</small>
+  <h2>Calculate Your CheQ Points</h2>
+  <p>Estimate eligible points using the ₹200 transaction blocks and published reward caps.</p>
+ </div>
+
+ <div class="panel calculator">
+
+  <div>
+
+   <div class="calc-input">
+    <label>Eligible Spending Amount (₹)</label>
+    <input type="number" id="spending" value="10000" min="0">
+   </div>
+
+   <div class="calc-input">
+    <label>Reward Category</label>
+    <select id="rate">
+     <option value="24">12% Partner – 24 Points / ₹200</option>
+     <option value="10">5% Category – 10 Points / ₹200</option>
+     <option value="5">2.5% CheQ UPI – 5 Points / ₹200</option>
+     <option value="2">1% Base – 2 Points / ₹200</option>
+    </select>
+   </div>
+
+   <div class="calc-input">
+    <label>Redemption Method</label>
+    <select id="conversion">
+     <option value="0.5">Travel / Gift Cards – 2 Points = ₹1</option>
+     <option value="0.25">Bill Payments – 4 Points = ₹1</option>
+    </select>
+   </div>
+
+  </div>
+
+  <div class="result">
+   <small>ESTIMATED CHEQ POINTS</small>
+   <h2 id="points">1,200</h2>
+   <p id="calcValue">Estimated redemption value: ₹600</p>
+   <p id="calcSpend">Eligible spend: ₹10,000</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p>Calculator assumes the selected transactions qualify, are settled, and the shared accelerated reward cap is available. It does not track your existing points or previous statement-cycle spending.</p>
+ </div>
+
+</section>
+
+<!-- CHEQ POINTS VS CHIPS -->
+
+<section class="section reveal" id="chips">
+
+ <div class="section-head">
+  <small>07 / IMPORTANT DIFFERENCE</small>
+  <h2>CheQ Points vs CheQ Chips</h2>
+  <p>These are two different reward currencies. Do not confuse them.</p>
+ </div>
+
+ <div class="panel table-wrap">
+
+  <table>
+   <tr>
+    <th>CheQ Points</th>
+    <th>CheQ Chips</th>
+   </tr>
+
+   <tr>
+    <td>Earned on eligible CheQ AU credit card spending.</td>
+    <td>App engagement/rewards currency from repayments, campaigns and referrals.</td>
+   </tr>
+
+   <tr>
+    <td>4 Points = ₹1 for bill payments.</td>
+    <td>1 Chip = ₹0.10 for eligible credit-instrument repayments.</td>
+   </tr>
+
+   <tr>
+    <td>2 Points = ₹1 for travel and gift cards.</td>
+    <td>Maximum 1,000 Chips per user per month for repayment.</td>
+   </tr>
+
+   <tr>
+    <td>12,000 accelerated point cap per statement cycle.</td>
+    <td>Validity can vary from 30 to 360 days under CheQ terms.</td>
+   </tr>
+  </table>
+
+ </div>
+
+ <div class="highlight">
+  <p>Example: 1,481 Chips have a nominal repayment value of ₹148.10, but the 1,000-Chip monthly repayment cap allows at most ₹100 to be used in one month.</p>
+ </div>
+
+</section>
+
+<!-- FEES -->
+
+<section class="section reveal" id="fees">
+
+ <div class="section-head">
+  <small>08 / FEES & CHARGES</small>
+  <h2>Fees & Other Charges</h2>
+ </div>
+
+ <div class="panel table-wrap">
+
+  <table>
+   <tr>
+    <th>Particulars</th>
+    <th>Published Charges</th>
+   </tr>
+
+   <tr>
+    <td>Joining Fee</td>
+    <td>Lifetime Free</td>
+   </tr>
+
+   <tr>
+    <td>Annual / Renewal Fee</td>
+    <td>Lifetime Free</td>
+   </tr>
+
+   <tr>
+    <td>Optional LED Visa</td>
+    <td>₹999 + GST one-time</td>
+   </tr>
+
+   <tr>
+    <td>Fuel Surcharge Waiver</td>
+    <td>1% on eligible ₹500–₹5,000 transactions; maximum ₹150 per statement month per card</td>
+   </tr>
+
+   <tr>
+    <td>Interest on Revolving Balance</td>
+    <td>3.75% per month (45% p.a.)</td>
+   </tr>
+
+   <tr>
+    <td>Late Payment Charge</td>
+    <td>15% of total amount due; minimum ₹10, maximum ₹1,300</td>
+   </tr>
+
+   <tr>
+    <td>Cash Advance</td>
+    <td>2.5% of withdrawal or ₹500, whichever is higher</td>
+   </tr>
+
+   <tr>
+    <td>Forex Markup</td>
+    <td>Check latest MITC / KFS</td>
+   </tr>
+  </table>
+
+ </div>
+
+ <div class="highlight">
+  <p>Charges are based on the bank KFS version dated 2 November 2026. GST and charges may change. Verify the latest schedule before applying or transacting.</p>
+ </div>
+
+</section>
+
+<!-- EXCLUSIONS -->
+
+<section class="section reveal" id="exclusions">
+
+ <div class="section-head">
+  <small>09 / IMPORTANT CONDITIONS</small>
+  <h2>Exclusions & Reward Conditions</h2>
+ </div>
+
+ <div class="panel">
+  <ul>
+   <li>Transactions below ₹200 do not earn CheQ Points.</li>
+   <li>Fuel, education, gold/jewellery, gambling and insurance are excluded under applicable terms.</li>
+   <li>Rent-related, EMI and certain government, wallet and cash transactions are excluded.</li>
+   <li>Utility payments earn accelerated rewards only through CheQ, subject to eligible biller rules.</li>
+   <li>RuPay UPI through other third-party UPI apps does not earn the specified accelerated partner reward.</li>
+   <li>Refunds, reversals and chargebacks can reverse points.</li>
+   <li>Merchant category, merchant ID and network determine reward eligibility.</li>
+  </ul>
+
+  <div class="highlight">
+   <p>A merchant's brand name alone does not guarantee accelerated rewards. Always check the current partner list and transaction eligibility.</p>
+  </div>
+ </div>
+
+</section>
+
+<!-- WELCOME BENEFIT -->
+
+<section class="section reveal" id="welcome">
+
+ <div class="section-head">
+  <small>10 / WELCOME BENEFIT</small>
+  <h2>EazyDiner Prime Membership</h2>
+ </div>
+
+ <div class="panel">
+  <div class="icon">🍽️</div>
+  <h2 style="font-size:32px;color:var(--blue)">₹695</h2>
+  <p>One-time complimentary EazyDiner Prime membership, subject to activation conditions.</p>
+
+  <div class="highlight">
+   <p>The voucher is issued after at least the Minimum Amount Due is paid on the first generated card statement. It is non-transferable, has no cash value and is not available to users who already have an active EazyDiner Prime membership at card issuance.</p>
+  </div>
+ </div>
+
+</section>
+
+<!-- APPLICATION -->
+
+<section class="section reveal" id="application">
+
+ <div class="section-head">
+  <small>11 / APPLICATION</small>
+  <h2>How to Apply</h2>
+  <p>Digital application through the CheQ app.</p>
+ </div>
+
+ <div class="panel">
+
+  <div class="grid">
+
+   <div>
+    <h3>01. Register</h3>
+    <p>Install or open CheQ and register using your mobile number.</p>
+   </div>
+
+   <div>
+    <h3>02. Select Card</h3>
+    <p>Open CheQ AU Credit Card and select Apply.</p>
+   </div>
+
+   <div>
+    <h3>03. Enter Details</h3>
+    <p>Submit PAN, personal, employment and address details.</p>
+   </div>
+
+   <div>
+    <h3>04. Complete KYC</h3>
+    <p>Complete identity verification or Video KYC if requested.</p>
+   </div>
+
+   <div>
+    <h3>05. Bank Verification</h3>
+    <p>AU Bank verifies the application and decides approval and limit.</p>
+   </div>
+
+   <div>
+    <h3>06. Card Activation</h3>
+    <p>Follow app instructions for virtual card access and physical card activation.</p>
+   </div>
+
+  </div>
+
+  <div class="highlight">
+   <p><b>Keep ready:</b> PAN, accepted KYC/address proof, mobile number, employment/business details and income proof if requested.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- ELIGIBILITY -->
+
+<section class="section reveal" id="eligibility">
+
+ <div class="section-head">
+  <small>12 / ELIGIBILITY</small>
+  <h2>Who Can Apply?</h2>
+ </div>
+
+ <div class="eligibility">
+
+  <div class="panel">
+   <div class="icon">👨‍💼</div>
+   <h3>Salaried</h3>
+   <h2 style="color:var(--blue)">21–60 Years</h2>
+   <p>Published AU Bank age criteria.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">💼</div>
+   <h3>Self-Employed</h3>
+   <h2 style="color:var(--blue)">25–65 Years</h2>
+   <p>Published AU Bank age criteria.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">👤</div>
+   <h3>Add-on Cardholder</h3>
+   <h2 style="color:var(--blue)">Above 18</h2>
+   <p>Subject to applicable bank terms.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🇮🇳</div>
+   <h3>Residency</h3>
+   <h2 style="color:var(--blue)">Resident Indian</h2>
+   <p>Primary cardholder residency requirement.</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p>CheQ's marketing page additionally mentions age above 21, monthly income ₹25,000+ and credit score 750+. These are indicative screening pointers, not guaranteed approval criteria. AU Bank makes the final decision.</p>
+ </div>
+
+</section>
+
+<!-- PROS CONS -->
+
+<section class="section reveal" id="verdict">
+
+ <div class="section-head">
+  <small>13 / FINAL ANALYSIS</small>
+  <h2>Advantages & Limitations</h2>
+ </div>
+
+ <div class="verdict">
+
+  <div class="panel">
+   <div class="icon">👍</div>
+   <h3>Advantages</h3>
+   <ul>
+    <li>Lifetime-free standard card.</li>
+    <li>Visa + RuPay under one account.</li>
+    <li>Accelerated partner rewards.</li>
+    <li>RuPay UPI through CheQ UPI.</li>
+    <li>Base rewards continue after accelerated cap.</li>
+   </ul>
+  </div>
+
+  <div class="panel">
+   <div class="icon">⚠️</div>
+   <h3>Limitations</h3>
+   <ul>
+    <li>Shared 12,000-point accelerated cap.</li>
+    <li>Points are not direct cash.</li>
+    <li>Bill-payment redemption offers lower value.</li>
+    <li>Rewards depend on MCC/MID and network.</li>
+    <li>CheQ ecosystem is needed for some rewards.</li>
+    <li>LED Visa has an additional charge.</li>
+   </ul>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- SMART RULES -->
+
+<section class="section reveal" id="smart">
+
+ <div class="section-head">
+  <small>14 / FINANCIAL DISCIPLINE</small>
+  <h2>Smart Credit Card Rules</h2>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <h3>✓ Always Do</h3>
+   <ul>
+    <li>Pay Total Amount Due.</li>
+    <li>Pay before the due date.</li>
+    <li>Check CheQ Points and statement.</li>
+    <li>Understand reward redemption value.</li>
+    <li>Read the latest card terms.</li>
+   </ul>
+  </div>
+
+  <div class="panel">
+   <h3>✕ Avoid</h3>
+   <ul>
+    <li>Paying only Minimum Amount Due.</li>
+    <li>Unnecessary spending for rewards.</li>
+    <li>Assuming every merchant earns 12%.</li>
+    <li>Ignoring transaction exclusions.</li>
+    <li>Sharing OTP, PIN or CVV.</li>
+   </ul>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- QUOTE -->
+
+<section class="section reveal">
+
+ <div class="quote">
+  <h2>
+   "A credit card is a financial tool,<br>
+   <span>not extra income.</span>"
+  </h2>
+  <p>— CREDITVERSE FINANCIAL WISDOM</p>
+ </div>
+
+</section>
+
+<!-- FOOTER -->
+
+</main>
+
+<footer>
+
+ <h2 class="logo">CREDIT<span>VERSE.</span></h2>
+
+ <p>Learn Smart. Spend Smart. Stay Financially Strong.</p>
+
+ <p>Independent educational guide · Research checked 06 December 2026.</p>
+
+ <p>Verify current fees, rewards and eligibility with AU Bank and CheQ.</p>
+
+ <button class="print-btn" onclick="window.print()">
+  ↓ Save Guide as PDF
+ </button>
+
+ <p style="margin-top:20px">© 2026 CreditVerse. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+// CHEQ POINTS CALCULATOR
+
+const spending = document.getElementById('spending');
+const rate = document.getElementById('rate');
+const conversion = document.getElementById('conversion');
+
+function calculatePoints(){
+
+ const amount = Math.max(0,Number(spending.value)||0);
+ const pointsPerBlock = Number(rate.value);
+ const valuePerPoint = Number(conversion.value);
+
+ // Points are earned in blocks of ₹200
+ const blocks = Math.floor(amount/200);
+
+ const points = blocks*pointsPerBlock;
+
+ const redemptionValue = points*valuePerPoint;
+
+ document.getElementById('points').textContent =
+  points.toLocaleString('en-IN');
+
+ document.getElementById('calcValue').textContent =
+  'Estimated redemption value: ₹'+
+  redemptionValue.toLocaleString('en-IN',{maximumFractionDigits:2});
+
+ document.getElementById('calcSpend').textContent =
+  'Eligible spend: ₹'+amount.toLocaleString('en-IN');
+
+}
+
+spending.addEventListener('input',calculatePoints);
+rate.addEventListener('change',calculatePoints);
+conversion.addEventListener('change',calculatePoints);
+
+calculatePoints();
+
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver(entries=>{
+
+ entries.forEach(entry=>{
+
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+  }
+
+ });
+
+},{threshold:.08});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+ observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>

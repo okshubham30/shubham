@@ -1,0 +1,1440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSBC Live+ Credit Card | CreditVerse</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#080d18;
+ --surface:#111b2b;
+ --surface2:#172438;
+ --red:#e31837;
+ --red2:#ff4058;
+ --text:#f5f7fc;
+ --muted:#9aa8bc;
+ --border:rgba(255,255,255,.09);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,sans-serif;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ width:500px;height:500px;
+ background:var(--red);
+ filter:blur(190px);
+ opacity:.10;
+ top:-230px;right:-150px;
+ pointer-events:none;
+ z-index:-1;
+}
+
+.container{
+ max-width:1120px;
+ margin:auto;
+ padding:0 22px;
+}
+
+/* HERO */
+
+.hero{
+ padding:90px 0 55px;
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ align-items:center;
+ gap:55px;
+}
+
+.pill{
+ display:inline-block;
+ color:#ff667a;
+ background:#e3183715;
+ border:1px solid #e3183745;
+ border-radius:30px;
+ padding:9px 14px;
+ font-size:11px;
+ margin-bottom:22px;
+}
+
+.hero h1{
+ font-size:clamp(38px,5vw,65px);
+ line-height:1.12;
+ letter-spacing:-2.5px;
+ margin-bottom:20px;
+}
+
+.hero h1 span{color:var(--red2)}
+
+.hero p{
+ color:var(--muted);
+ line-height:1.9;
+ font-size:14px;
+ max-width:490px;
+}
+
+.hero-buttons{
+ display:flex;
+ gap:12px;
+ margin-top:27px;
+ flex-wrap:wrap;
+}
+
+.primary,.secondary{
+ padding:14px 19px;
+ border-radius:9px;
+ font-size:12px;
+ font-weight:700;
+ text-decoration:none;
+ transition:.3s;
+}
+
+.primary{background:var(--red);color:white}
+.secondary{border:1px solid var(--border);color:white}
+
+.primary:hover,.secondary:hover{
+ transform:translateY(-4px);
+}
+
+/* CARD VISUAL */
+
+.visual{
+ background:radial-gradient(circle,#501d32,#101a2b 70%);
+ border:1px solid var(--border);
+ border-radius:23px;
+ min-height:330px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:35px;
+ overflow:hidden;
+ position:relative;
+}
+
+.visual:before{
+ content:"";
+ position:absolute;
+ width:230px;height:230px;
+ background:var(--red);
+ filter:blur(100px);
+ opacity:.24;
+}
+
+.card-image{
+ width:100%;
+ max-width:410px;
+ position:relative;
+ z-index:2;
+ animation:float 4s ease-in-out infinite;
+}
+
+.card-image img{
+ width:100%;
+ display:block;
+ object-fit:contain;
+ filter:drop-shadow(0 25px 30px #0009);
+ transition:.4s;
+}
+
+.card-image img:hover{
+ transform:scale(1.06) rotate(-2deg);
+}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-13px)}
+}
+
+/* STATS */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+ margin:20px 0 65px;
+}
+
+.stat{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:21px;
+ transition:.3s;
+}
+
+.stat:hover{
+ border-color:var(--red);
+ transform:translateY(-5px);
+}
+
+.stat small{
+ color:var(--muted);
+ font-size:10px;
+}
+
+.stat h2{
+ font-size:26px;
+ margin-top:10px;
+}
+
+.stat h2 span{color:var(--red2)}
+
+/* SECTIONS */
+
+.section{margin:65px 0}
+
+.section-head{margin-bottom:25px}
+
+.section-head small{
+ color:var(--red2);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+
+.section-head h2{
+ font-size:28px;
+ margin-top:9px;
+ letter-spacing:-.7px;
+}
+
+.section-head p{
+ font-size:13px;
+ color:var(--muted);
+ margin-top:10px;
+ line-height:1.7;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+
+.panel{
+ background:linear-gradient(145deg,#131f32,#0e1827);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:23px;
+ transition:.3s;
+}
+
+.panel:hover{
+ border-color:#e3183766;
+ transform:translateY(-3px);
+}
+
+.panel h3{
+ font-size:15px;
+ margin-bottom:15px;
+}
+
+.panel p,.panel li{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.panel ul{padding-left:18px}
+
+.icon{
+ width:39px;height:39px;
+ display:grid;
+ place-items:center;
+ background:#e3183719;
+ border-radius:10px;
+ margin-bottom:15px;
+ font-size:18px;
+}
+
+.highlight{
+ background:#e3183710;
+ border:1px solid #e3183740;
+ padding:16px;
+ border-radius:10px;
+ margin-top:15px;
+}
+
+.highlight p{color:#e0e7f1}
+
+/* TABLE */
+
+.table-wrap{overflow-x:auto}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:450px;
+}
+
+th,td{
+ text-align:left;
+ padding:14px;
+ border-bottom:1px solid var(--border);
+ font-size:12px;
+ vertical-align:top;
+}
+
+th{
+ color:#ff6478;
+ background:#e3183710;
+}
+
+td{color:#c5d1e0}
+
+/* CALCULATOR */
+
+.calculator{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+
+.calc-input{
+ background:#0b1422;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:16px;
+ margin-bottom:12px;
+}
+
+.calc-input label{
+ display:block;
+ font-size:11px;
+ color:var(--muted);
+ margin-bottom:12px;
+}
+
+.calc-input input{
+ width:100%;
+ background:transparent;
+ border:0;
+ border-bottom:1px solid #34465d;
+ outline:none;
+ color:white;
+ padding:8px 0;
+ font-size:19px;
+}
+
+.result{
+ background:linear-gradient(135deg,#691b32,#20233b);
+ padding:25px;
+ border-radius:13px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+
+.result small{color:#ffc3cb}
+
+.result h2{
+ font-size:36px;
+ margin-top:10px;
+}
+
+.result p{
+ font-size:12px;
+ color:#e7c5ce;
+ margin-top:10px;
+ line-height:1.7;
+}
+
+/* QUOTE */
+
+.quote{
+ text-align:center;
+ background:linear-gradient(120deg,#351526,#17233c);
+ padding:45px 22px;
+ border-radius:17px;
+ border:1px solid var(--border);
+}
+
+.quote h2{
+ font-size:clamp(19px,3vw,28px);
+ line-height:1.6;
+}
+
+.quote span{color:#ff6478}
+
+.quote p{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:17px;
+}
+
+/* FOOTER */
+
+footer{
+ margin-top:80px;
+ padding:35px 15px;
+ text-align:center;
+ border-top:1px solid var(--border);
+ color:var(--muted);
+ font-size:11px;
+ line-height:2;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:800;
+ letter-spacing:-1px;
+}
+
+.logo span{color:var(--red2)}
+
+.print-btn{
+ margin-top:20px;
+ background:var(--red);
+ color:white;
+ border:0;
+ padding:13px 21px;
+ border-radius:9px;
+ font-weight:700;
+ font-size:12px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.print-btn:hover{background:#ff4058}
+
+/* SCROLL ANIMATION */
+
+.reveal{
+ opacity:0;
+ transform:translateY(22px);
+ transition:.7s;
+}
+
+.reveal.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px){
+
+ .hero{
+  grid-template-columns:1fr;
+  gap:28px;
+  padding-top:55px;
+ }
+
+ .visual{min-height:260px}
+
+ .stats{grid-template-columns:repeat(2,1fr)}
+
+ .grid{grid-template-columns:1fr}
+
+ .calculator{grid-template-columns:1fr}
+
+ .section{margin:48px 0}
+
+ .hero h1{letter-spacing:-1.5px}
+}
+
+
+/* YOUTUBE VIDEO SECTION - ADDED */
+.video-section{
+  margin:35px 0 55px;
+  background:linear-gradient(145deg,#131f32,#0e1827);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:24px;
+}
+.video-section .section-head{margin-bottom:18px}
+.video-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border-radius:12px;
+  background:#000;
+  border:1px solid var(--border);
+}
+.video-frame iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+}
+.video-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:17px;
+}
+.video-youtube{
+  display:inline-block;
+  padding:12px 17px;
+  border-radius:9px;
+  background:var(--red);
+  color:#fff;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+  transition:.3s;
+}
+.video-youtube:hover{background:var(--red2);transform:translateY(-3px)}
+
+/* PRINT */
+
+@media print{
+
+ body{
+  background:white;
+  color:#111;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+ }
+
+ .hero-buttons,.print-btn{display:none}
+
+ .reveal{
+  opacity:1;
+  transform:none;
+ }
+
+ .panel,.stat,.visual{
+  break-inside:avoid;
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<!-- HERO -->
+
+<section class="hero" id="overview">
+
+ <div>
+
+  <div class="pill">
+   ✦ PREMIUM CREDIT CARD GUIDE · 2026
+  </div>
+
+  <h1>
+   HSBC<br>
+   <span>Live+.</span>
+  </h1>
+
+  <p>
+   A cashback-focused credit card designed for everyday
+   spending. Explore its dining, food delivery, grocery,
+   shopping and utility benefits along with fees,
+   eligibility and travel privileges.
+  </p>
+
+  <div class="hero-buttons">
+   <a href="#cashback" class="primary">Explore Benefits ↗</a>
+   <a href="#verdict" class="secondary">Final Verdict</a>
+  </div>
+
+ </div>
+
+ <div class="visual">
+
+  <div class="card-image">
+
+   <!-- YOUR HSBC LIVE+ CARD IMAGE -->
+
+   <img src="../images/live+.png"
+        alt="HSBC Live Plus Credit Card">
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- YOUTUBE VIDEO - ADDED WITHOUT CHANGING EXISTING CONTENT -->
+<section class="video-section reveal" id="youtube-video">
+  <div class="section-head">
+    <small>VIDEO GUIDE</small>
+    <h2>Watch Our HSBC Live+ Credit Card Video</h2>
+    <p>Watch the complete explanation here, or open the same video directly on YouTube.</p>
+  </div>
+
+  <div class="video-frame">
+    <iframe
+      src="https://www.youtube.com/embed/S0nhH5KXhAc"
+      title="HSBC Live+ Credit Card Complete Guide"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <div class="video-actions">
+    <a class="video-youtube"
+       href="https://youtu.be/S0nhH5KXhAc"
+       target="_blank"
+       rel="noopener noreferrer">
+      ▶ Watch on YouTube
+    </a>
+  </div>
+</section>
+
+<!-- QUICK STATS -->
+
+<div class="stats reveal">
+
+ <div class="stat">
+  <small>ACCELERATED CASHBACK</small>
+  <h2>10<span>%</span></h2>
+ </div>
+
+ <div class="stat">
+  <small>BASE CASHBACK</small>
+  <h2>1.5<span>%</span></h2>
+ </div>
+
+ <div class="stat">
+  <small>MONTHLY 10% CAP</small>
+  <h2>₹1,200</h2>
+ </div>
+
+ <div class="stat">
+  <small>JOINING FEE</small>
+  <h2>₹999</h2>
+ </div>
+
+</div>
+
+<!-- OVERVIEW -->
+
+<section class="section reveal">
+
+ <div class="section-head">
+  <small>01 / CARD OVERVIEW</small>
+  <h2>Meet HSBC Live+</h2>
+  <p>Everyday cashback with additional travel privileges.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <div class="icon">🏦</div>
+   <h3>Issuing Bank</h3>
+   <p>HSBC Bank India</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">💳</div>
+   <h3>Card Network</h3>
+   <p>Visa</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🍽️</div>
+   <h3>Primary Benefits</h3>
+   <p>Dining, food delivery, grocery, eligible shopping and utility cashback.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">✈️</div>
+   <h3>Airport Lounge</h3>
+   <p>2 domestic and 1 international visit per year, subject to applicable conditions.</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p>The 10% accelerated cashback categories share one combined monthly cap of ₹1,200. The 1.5% base cashback is uncapped on eligible transactions.</p>
+ </div>
+
+</section>
+
+<!-- CASHBACK -->
+
+<section class="section reveal" id="cashback">
+
+ <div class="section-head">
+  <small>02 / REWARD STRUCTURE</small>
+  <h2>Cashback & Rewards</h2>
+  <p>Two cashback structures make up the main reward programme.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <div class="icon">🍽️</div>
+   <h3>Dining</h3>
+   <h2 style="font-size:38px;color:#ff6478">10%</h2>
+   <p>On eligible dining transactions.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🛵</div>
+   <h3>Food Delivery</h3>
+   <h2 style="font-size:38px;color:#ff6478">10%</h2>
+   <p>On eligible food delivery transactions.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🛒</div>
+   <h3>Grocery</h3>
+   <h2 style="font-size:38px;color:#ff6478">10%</h2>
+   <p>On eligible grocery transactions.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🛍️</div>
+   <h3>Eligible Shopping</h3>
+   <h2 style="font-size:38px;color:#ff6478">10%</h2>
+   <p>On qualifying shopping transactions.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">💡</div>
+   <h3>Utility Payments</h3>
+   <h2 style="font-size:38px;color:#ff6478">10%</h2>
+   <p>On eligible utility transactions.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">💳</div>
+   <h3>Other Eligible Spends</h3>
+   <h2 style="font-size:38px;color:#ff6478">1.5%</h2>
+   <p>Base cashback with no stated overall cashback cap on eligible transactions.</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p><b>Important:</b> The ₹1,200 monthly cap is shared across all five 10% accelerated categories. It is not ₹1,200 per category.</p>
+ </div>
+
+</section>
+
+<!-- CAP -->
+
+<section class="section reveal" id="cap">
+
+ <div class="section-head">
+  <small>03 / CASHBACK LIMIT</small>
+  <h2>Understand the ₹1,200 Cap</h2>
+  <p>How much eligible accelerated spending is required to reach the monthly cashback limit?</p>
+ </div>
+
+ <div class="panel table-wrap">
+
+  <table>
+   <tr>
+    <th>Eligible Spending</th>
+    <th>10% Cashback</th>
+    <th>After Monthly Cap</th>
+   </tr>
+
+   <tr>
+    <td>₹2,000</td>
+    <td>₹200</td>
+    <td>₹200</td>
+   </tr>
+
+   <tr>
+    <td>₹5,000</td>
+    <td>₹500</td>
+    <td>₹500</td>
+   </tr>
+
+   <tr>
+    <td>₹10,000</td>
+    <td>₹1,000</td>
+    <td>₹1,000</td>
+   </tr>
+
+   <tr>
+    <td>₹12,000</td>
+    <td>₹1,200</td>
+    <td>₹1,200</td>
+   </tr>
+
+   <tr>
+    <td>₹15,000</td>
+    <td>₹1,500</td>
+    <td>₹1,200</td>
+   </tr>
+
+  </table>
+
+ </div>
+
+ <div class="highlight">
+  <p>₹12,000 of eligible accelerated spending reaches the full ₹1,200 monthly cashback cap. Additional eligible accelerated spending does not increase cashback beyond that cap.</p>
+ </div>
+
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="section reveal" id="calculator">
+
+ <div class="section-head">
+  <small>04 / CASHBACK CALCULATOR</small>
+  <h2>Calculate Your Cashback</h2>
+  <p>Estimate your rewards using accelerated and base-rate eligible spending.</p>
+ </div>
+
+ <div class="panel calculator">
+
+  <div>
+
+   <div class="calc-input">
+    <label>Eligible 10% Category Spending (₹)</label>
+    <input type="number" id="fastSpend" value="12000" min="0">
+   </div>
+
+   <div class="calc-input">
+    <label>Other Eligible 1.5% Spending (₹)</label>
+    <input type="number" id="baseSpend" value="10000" min="0">
+   </div>
+
+  </div>
+
+  <div class="result">
+
+   <small>ESTIMATED TOTAL MONTHLY CASHBACK</small>
+
+   <h2 id="total">₹1,350</h2>
+
+   <p id="fastResult">
+    Accelerated cashback: ₹1,200
+   </p>
+
+   <p id="baseResult">
+    Base cashback: ₹150
+   </p>
+
+   <p id="capResult">
+    Monthly accelerated cap: ₹1,200 / ₹1,200
+   </p>
+
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p>Calculator assumes all spending is eligible and excludes transaction-level restrictions. The 10% cap applies to the combined accelerated categories, not the 1.5% base cashback.</p>
+ </div>
+
+</section>
+
+<!-- GROCERY APPS -->
+
+<section class="section reveal" id="grocery">
+
+ <div class="section-head">
+  <small>05 / GROCERY & ONLINE SHOPPING</small>
+  <h2>Amazon, Flipkart & Instamart</h2>
+  <p>Does every grocery order earn 10% cashback? Not necessarily.</p>
+ </div>
+
+ <div class="panel">
+
+  <h3>What counts as grocery?</h3>
+
+  <p>
+   Everyday food and household essentials such as fruits,
+   vegetables, milk, bread, eggs, rice, flour, packaged
+   food and similar daily-use items.
+  </p>
+
+  <div class="highlight">
+   <p>The merchant category code (MCC) used to process the transaction matters. The contents of your shopping basket alone do not determine cashback.</p>
+  </div>
+
+ </div>
+
+ <div class="panel table-wrap" style="margin-top:15px">
+
+  <table>
+
+   <tr>
+    <th>Shopping Platform</th>
+    <th>Expected Treatment</th>
+   </tr>
+
+   <tr>
+    <td>Amazon Fresh / Amazon Now</td>
+    <td>Could qualify for 10% if processed under an eligible grocery MCC.</td>
+   </tr>
+
+   <tr>
+    <td>Flipkart Grocery / Minutes</td>
+    <td>Could qualify for 10% if processed under an eligible grocery MCC.</td>
+   </tr>
+
+   <tr>
+    <td>Swiggy Instamart</td>
+    <td>Could qualify for 10%, subject to MCC and transaction classification.</td>
+   </tr>
+
+   <tr>
+    <td>Amazon / Flipkart General Shopping</td>
+    <td>Do not assume 10%. Base-rate rules or exclusions may apply.</td>
+   </tr>
+
+   <tr>
+    <td>Swiggy / Zomato Food Delivery</td>
+    <td>Eligible food delivery transactions may qualify for 10%.</td>
+   </tr>
+
+  </table>
+
+ </div>
+
+ <div class="highlight">
+  <p>Always verify actual cashback posting. Merchant routing and MCC classification may vary between payment flows.</p>
+ </div>
+
+</section>
+
+<!-- FEES -->
+
+<section class="section reveal" id="fees">
+
+ <div class="section-head">
+  <small>06 / FEES & CHARGES</small>
+  <h2>Fees & Other Charges</h2>
+ </div>
+
+ <div class="panel table-wrap">
+
+  <table>
+
+   <tr>
+    <th>Particulars</th>
+    <th>Published Details</th>
+   </tr>
+
+   <tr>
+    <td>Joining Fee</td>
+    <td>₹999 + GST</td>
+   </tr>
+
+   <tr>
+    <td>Annual / Renewal Fee</td>
+    <td>₹999 + GST</td>
+   </tr>
+
+   <tr>
+    <td>Annual Fee Waiver</td>
+    <td>More than ₹2 lakh annual spending, subject to qualifying spend and anniversary-year terms.</td>
+   </tr>
+
+   <tr>
+    <td>Forex Markup</td>
+    <td>1.99% + applicable GST on markup</td>
+   </tr>
+
+   <tr>
+    <td>Interest on Revolving Balance</td>
+    <td>Finance charges apply if the Total Amount Due is not paid. Check latest HSBC MITC for the exact rate.</td>
+   </tr>
+
+   <tr>
+    <td>Late Payment Charges</td>
+    <td>As per current HSBC schedule of charges.</td>
+   </tr>
+
+   <tr>
+    <td>Cash Advance Charges</td>
+    <td>As per current HSBC schedule of charges.</td>
+   </tr>
+
+  </table>
+
+ </div>
+
+ <div class="panel" style="margin-top:15px">
+
+  <h3>GST Calculation Example</h3>
+
+  <p>Joining fee: ₹999</p>
+  <p>Illustrative GST at 18%: ₹179.82</p>
+
+  <h2 style="font-size:28px;color:#ff6478;margin-top:15px">
+   ₹1,178.82
+  </h2>
+
+  <p>Total including illustrative GST.</p>
+
+ </div>
+
+ <div class="highlight">
+  <p>Actual tax treatment and billed amounts depend on applicable law and the bank statement. Check the latest MITC for exact fees and waiver conditions.</p>
+ </div>
+
+</section>
+
+<!-- LOUNGE -->
+
+<section class="section reveal" id="lounge">
+
+ <div class="section-head">
+  <small>07 / AIRPORT LOUNGE</small>
+  <h2>Travel & Lounge Benefits</h2>
+  <p>Airport lounge privileges included in the guide's overview.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <div class="icon">✈️</div>
+   <h3>Domestic Lounge</h3>
+   <h2 style="font-size:40px;color:#ff6478">2</h2>
+   <p>Visits per year.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🌍</div>
+   <h3>International Lounge</h3>
+   <h2 style="font-size:40px;color:#ff6478">1</h2>
+   <p>Visit per year.</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p>Confirm participating lounges, minimum spend requirements, validation method, enrolment, access fees and guest charges before travelling.</p>
+ </div>
+
+ <div class="panel" style="margin-top:15px">
+  <h3>Additional Travel Offers</h3>
+  <p>Travel-related eSIM, hotel, dining and lifestyle promotions may be available. These are subject to separate partner terms, activation, availability and validity periods.</p>
+ </div>
+
+</section>
+
+<!-- ELIGIBILITY -->
+
+<section class="section reveal" id="eligibility">
+
+ <div class="section-head">
+  <small>08 / ELIGIBILITY</small>
+  <h2>Who Can Apply?</h2>
+  <p>HSBC assesses applicants based on its current internal credit policy.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <div class="icon">👤</div>
+   <h3>Applicant Profile</h3>
+   <p>Eligibility can depend on applicant type, location, income and credit profile.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">📊</div>
+   <h3>Credit Assessment</h3>
+   <p>HSBC evaluates applications and makes the final approval decision.</p>
+  </div>
+
+ </div>
+
+ <div class="panel" style="margin-top:15px">
+
+  <h3>Commonly Requested Documents</h3>
+
+  <ul>
+   <li>PAN and identity proof.</li>
+   <li>Address proof.</li>
+   <li>Recent salary slips or bank statements.</li>
+   <li>Income-tax documents, where applicable.</li>
+   <li>Employment or business details.</li>
+   <li>Additional documents requested during verification.</li>
+  </ul>
+
+ </div>
+
+ <div class="highlight">
+  <p>There is no guaranteed approval based on an informal age or income figure. Check HSBC's current official application policy.</p>
+ </div>
+
+</section>
+
+<!-- APPLICATION -->
+
+<section class="section reveal" id="application">
+
+ <div class="section-head">
+  <small>09 / APPLICATION PROCESS</small>
+  <h2>How to Apply</h2>
+ </div>
+
+ <div class="panel">
+
+  <div class="grid">
+
+   <div>
+    <h3>01. Visit HSBC</h3>
+    <p>Open the official HSBC India Live+ Credit Card page.</p>
+   </div>
+
+   <div>
+    <h3>02. Check Eligibility</h3>
+    <p>Review current eligibility and fees.</p>
+   </div>
+
+   <div>
+    <h3>03. Fill Application</h3>
+    <p>Submit accurate personal, income and employment details.</p>
+   </div>
+
+   <div>
+    <h3>04. Complete Verification</h3>
+    <p>Complete identity and video verification if requested.</p>
+   </div>
+
+   <div>
+    <h3>05. Bank Assessment</h3>
+    <p>Wait for HSBC's credit assessment and final decision.</p>
+   </div>
+
+   <div>
+    <h3>06. Activate Card</h3>
+    <p>After approval, activate your card and review its MITC.</p>
+   </div>
+
+  </div>
+
+  <div class="highlight">
+   <p>Approval is not guaranteed. Always provide correct income and employment information.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- EXCLUSIONS -->
+
+<section class="section reveal" id="exclusions">
+
+ <div class="section-head">
+  <small>10 / EXCLUSIONS</small>
+  <h2>Important Cashback Conditions</h2>
+  <p>Some transaction categories may be excluded or treated differently.</p>
+ </div>
+
+ <div class="panel">
+
+  <ul>
+   <li>Cash advances.</li>
+   <li>Fuel transactions.</li>
+   <li>Rent payments.</li>
+   <li>Wallet loads.</li>
+   <li>Cash-equivalent transactions.</li>
+   <li>Government payments.</li>
+   <li>Education payments.</li>
+   <li>Insurance payments.</li>
+   <li>Jewellery transactions.</li>
+   <li>EMI conversions.</li>
+  </ul>
+
+  <div class="highlight">
+   <p>The exact exclusions and exceptions must be checked in HSBC's latest cashback terms and Most Important Terms & Conditions (MITC).</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- SMART USAGE -->
+
+<section class="section reveal" id="smart">
+
+ <div class="section-head">
+  <small>11 / SMART USAGE</small>
+  <h2>How to Maximise Card Benefits</h2>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+
+   <div class="icon">✓</div>
+
+   <h3>Always Do</h3>
+
+   <ul>
+    <li>Use the card for eligible purchases you already need.</li>
+    <li>Track the combined ₹1,200 accelerated cashback cap.</li>
+    <li>Check merchant MCC for grocery apps.</li>
+    <li>Pay the full statement balance before the due date.</li>
+    <li>Compare annual fee with expected cashback.</li>
+    <li>Verify lounge conditions before travelling.</li>
+   </ul>
+
+  </div>
+
+  <div class="panel">
+
+   <div class="icon">✕</div>
+
+   <h3>Avoid</h3>
+
+   <ul>
+    <li>Unnecessary spending just to earn cashback.</li>
+    <li>Assuming every marketplace order earns 10%.</li>
+    <li>Ignoring monthly cashback limits.</li>
+    <li>Paying only the Minimum Amount Due.</li>
+    <li>Ignoring interest and late fees.</li>
+    <li>Assuming promotional offers are permanent.</li>
+   </ul>
+
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p><b>Golden Rule:</b> Always pay the Total Amount Due by the payment due date. Paying only the Minimum Amount Due does not prevent interest on the remaining balance.</p>
+ </div>
+
+</section>
+
+<!-- BREAK EVEN -->
+
+<section class="section reveal" id="break-even">
+
+ <div class="section-head">
+  <small>12 / ANNUAL FEE ANALYSIS</small>
+  <h2>Is the Annual Fee Worth It?</h2>
+ </div>
+
+ <div class="panel">
+
+  <h3>Illustrative Break-even Calculation</h3>
+
+  <p>Annual fee before GST: ₹999</p>
+
+  <p>Required eligible 10% spending to generate ₹999 cashback:</p>
+
+  <h2 style="font-size:36px;color:#ff6478;margin:15px 0">
+   ₹9,990
+  </h2>
+
+  <p>
+   This is a mathematical illustration before considering
+   the monthly cashback cap, exclusions, annual fee waiver
+   and actual cashback posting.
+  </p>
+
+ </div>
+
+</section>
+
+<!-- FINAL VERDICT -->
+
+<section class="section reveal" id="verdict">
+
+ <div class="section-head">
+  <small>13 / FINAL VERDICT</small>
+  <h2>Advantages & Limitations</h2>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+
+   <div class="icon">👍</div>
+
+   <h3>Advantages</h3>
+
+   <ul>
+    <li>10% accelerated cashback on eligible categories.</li>
+    <li>1.5% unlimited base cashback on eligible spends.</li>
+    <li>Combined ₹1,200 accelerated cashback cap.</li>
+    <li>Domestic and international lounge visits.</li>
+    <li>1.99% forex markup.</li>
+    <li>Annual fee waiver opportunity.</li>
+   </ul>
+
+  </div>
+
+  <div class="panel">
+
+   <div class="icon">⚠️</div>
+
+   <h3>Limitations</h3>
+
+   <ul>
+    <li>₹999 joining and annual fee plus GST.</li>
+    <li>₹1,200 monthly accelerated cashback cap.</li>
+    <li>Grocery app rewards depend on MCC.</li>
+    <li>Several excluded transaction categories.</li>
+    <li>Lounge access has verification conditions.</li>
+    <li>Fee waiver depends on qualifying expenditure.</li>
+   </ul>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- FINAL QUOTE -->
+
+<section class="section reveal">
+
+ <div class="quote">
+
+  <h2>
+   "A credit card should reward<br>
+   <span>your spending, not increase it."</span>
+  </h2>
+
+  <p>— CREDITVERSE FINANCIAL WISDOM</p>
+
+ </div>
+
+</section>
+
+<!-- OFFICIAL REFERENCE -->
+
+<section class="section reveal" id="reference">
+
+ <div class="section-head">
+  <small>14 / OFFICIAL REFERENCE</small>
+  <h2>Verify Before Applying</h2>
+ </div>
+
+ <div class="panel">
+
+  <h3>HSBC India – Live+ Credit Card</h3>
+
+  <p>
+   Always check the latest cashback terms, MITC,
+   fees and charges schedule, and lounge conditions.
+  </p>
+
+  <div class="highlight">
+   <p>Official website: hsbc.bank.in/credit-cards/products/live-plus/</p>
+  </div>
+
+  <p style="margin-top:15px">
+   This is an independent educational guide, not an
+   HSBC-issued document or a guarantee of cashback,
+   lounge access, approval or promotional benefits.
+   The latest issuer terms prevail.
+  </p>
+
+ </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+ <h2 class="logo">CREDIT<span>VERSE.</span></h2>
+
+ <p>Learn Smart. Spend Smart. Stay Financially Strong.</p>
+
+ <p>Independent Educational Guide · December 2026</p>
+
+ <p>Always verify the latest terms with HSBC India.</p>
+
+ <button class="print-btn" onclick="window.print()">
+  ↓ Save Guide as PDF
+ </button>
+
+ <p style="margin-top:20px">
+  © 2026 CreditVerse. All Rights Reserved.
+ </p>
+
+</footer>
+
+<script>
+
+// CASHBACK CALCULATOR
+
+const fastSpend = document.getElementById('fastSpend');
+const baseSpend = document.getElementById('baseSpend');
+
+function calculateCashback(){
+
+ const fast = Math.max(0,Number(fastSpend.value)||0);
+ const base = Math.max(0,Number(baseSpend.value)||0);
+
+ const acceleratedBeforeCap = fast * 0.10;
+
+ const accelerated = Math.min(
+  acceleratedBeforeCap,1200
+ );
+
+ const baseCashback = base * 0.015;
+
+ const total = accelerated + baseCashback;
+
+ const money = value => '₹'+value.toLocaleString(
+  'en-IN',{maximumFractionDigits:2}
+ );
+
+ document.getElementById('total').textContent =
+  money(total);
+
+ document.getElementById('fastResult').textContent =
+  'Accelerated cashback: '+money(accelerated);
+
+ document.getElementById('baseResult').textContent =
+  'Base cashback: '+money(baseCashback);
+
+ document.getElementById('capResult').textContent =
+  'Monthly accelerated cap: '+
+  money(accelerated)+' / ₹1,200';
+
+}
+
+fastSpend.addEventListener('input',calculateCashback);
+baseSpend.addEventListener('input',calculateCashback);
+
+calculateCashback();
+
+
+// SCROLL ANIMATION
+
+const observer = new IntersectionObserver(entries=>{
+
+ entries.forEach(entry=>{
+
+  if(entry.isIntersecting){
+
+   entry.target.classList.add('show');
+
+  }
+
+ });
+
+},{threshold:0.08});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+ observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>

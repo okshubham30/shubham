@@ -1,0 +1,1219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Pay ICICI Credit Card | CreditVerse</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#080e19;
+ --surface:#101a2a;
+ --surface2:#162338;
+ --blue:#16c8ff;
+ --text:#f3f7ff;
+ --muted:#91a1b8;
+ --border:rgba(255,255,255,.09);
+ --orange:#ffae35;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth;scroll-padding-top:25px}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,sans-serif;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ width:500px;height:500px;
+ background:#007bff;
+ filter:blur(180px);
+ opacity:.10;
+ top:-220px;right:-150px;
+ pointer-events:none;
+ z-index:-1;
+}
+
+.container{
+ max-width:1120px;
+ margin:auto;
+ padding:0 22px;
+}
+
+/* HERO */
+
+.hero{
+ padding:90px 0 55px;
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ align-items:center;
+ gap:55px;
+}
+
+.pill{
+ display:inline-block;
+ color:var(--orange);
+ background:#ffae3512;
+ border:1px solid #ffae3540;
+ border-radius:30px;
+ padding:9px 14px;
+ font-size:11px;
+ margin-bottom:22px;
+}
+
+.hero h1{
+ font-size:clamp(38px,5vw,62px);
+ line-height:1.13;
+ letter-spacing:-2.5px;
+ margin-bottom:20px;
+}
+
+.hero h1 span{color:var(--blue)}
+
+.hero p{
+ color:var(--muted);
+ line-height:1.9;
+ font-size:14px;
+ max-width:490px;
+}
+
+.hero-buttons{
+ display:flex;
+ gap:12px;
+ margin-top:27px;
+ flex-wrap:wrap;
+}
+
+.primary,.secondary{
+ padding:14px 19px;
+ border-radius:9px;
+ font-size:12px;
+ font-weight:700;
+ text-decoration:none;
+ transition:.3s;
+}
+
+.primary{background:var(--blue);color:#06131d}
+.secondary{border:1px solid var(--border);color:white}
+
+.primary:hover,.secondary:hover{transform:translateY(-4px)}
+
+/* CARD IMAGE */
+
+.visual{
+ background:radial-gradient(circle,#42301b,#0c1728 70%);
+ border:1px solid var(--border);
+ border-radius:23px;
+ min-height:330px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:35px;
+ overflow:hidden;
+ position:relative;
+}
+
+.visual:before{
+ content:"";
+ position:absolute;
+ width:220px;height:220px;
+ background:var(--orange);
+ filter:blur(100px);
+ opacity:.16;
+}
+
+.card-image{
+ width:100%;
+ max-width:410px;
+ position:relative;
+ z-index:2;
+ animation:cardFloat 4s ease-in-out infinite;
+}
+
+.card-image img{
+ width:100%;
+ height:auto;
+ display:block;
+ object-fit:contain;
+ filter:drop-shadow(0 25px 30px #0009);
+ transition:.4s;
+}
+
+.card-image img:hover{transform:scale(1.06) rotate(-2deg)}
+
+@keyframes cardFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-13px)}
+}
+
+/* STATS */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+ margin:20px 0 65px;
+}
+
+.stat{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:21px;
+ transition:.3s;
+}
+
+.stat:hover{
+ border-color:var(--blue);
+ transform:translateY(-5px);
+}
+
+.stat small{color:var(--muted);font-size:11px}
+.stat h2{font-size:25px;margin-top:10px}
+.stat h2 span{color:var(--blue)}
+
+/* SECTIONS */
+
+.section{margin:65px 0}
+.section-head{margin-bottom:25px}
+
+.section-head small{
+ color:var(--blue);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+
+.section-head h2{
+ font-size:28px;
+ margin-top:9px;
+ letter-spacing:-.7px;
+}
+
+.section-head p{
+ font-size:13px;
+ color:var(--muted);
+ margin-top:10px;
+ line-height:1.7;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+
+.panel{
+ background:linear-gradient(145deg,#111d2f,#0e1827);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:23px;
+ transition:.3s;
+}
+
+.panel:hover{border-color:#16c8ff66}
+
+.panel h3{font-size:15px;margin-bottom:15px}
+
+.panel p,.panel li{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.panel ul{padding-left:18px}
+
+.icon{
+ width:38px;height:38px;
+ display:grid;
+ place-items:center;
+ background:#16c8ff13;
+ border-radius:10px;
+ margin-bottom:15px;
+ font-size:18px;
+}
+
+.highlight{
+ background:#16c8ff0d;
+ border:1px solid #16c8ff35;
+ padding:15px;
+ border-radius:10px;
+ margin-top:15px;
+}
+
+.highlight p{color:#d4e5f3}
+
+/* TABLE */
+
+.table-wrap{overflow-x:auto}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:440px;
+}
+
+th,td{
+ text-align:left;
+ padding:14px;
+ border-bottom:1px solid var(--border);
+ font-size:12px;
+ vertical-align:top;
+}
+
+th{color:var(--blue);background:#16c8ff09}
+td{color:#c5d1e0}
+
+/* CALCULATOR */
+
+.calculator{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+
+.calc-input{
+ background:#0b1422;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:16px;
+ margin-bottom:12px;
+}
+
+.calc-input label{
+ display:block;
+ font-size:11px;
+ color:var(--muted);
+ margin-bottom:12px;
+}
+
+.calc-input input,.calc-input select{
+ width:100%;
+ background:transparent;
+ border:0;
+ border-bottom:1px solid #34465d;
+ outline:none;
+ color:white;
+ padding:8px 0;
+ font-size:19px;
+}
+
+.calc-input select option{
+ background:#101a2a;
+ color:white;
+}
+
+.result{
+ background:linear-gradient(135deg,#0e4663,#10243c);
+ padding:25px;
+ border-radius:13px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+
+.result small{color:#b7d8e9}
+.result h2{font-size:34px;margin-top:10px;color:white}
+.result p{font-size:11px;color:#b7d8e9;margin-top:8px}
+
+/* VERDICT */
+
+.verdict{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
+}
+
+.verdict .panel h3{color:var(--blue)}
+
+/* QUOTE */
+
+.quote{
+ text-align:center;
+ background:linear-gradient(120deg,#10283e,#14213b);
+ padding:45px 22px;
+ border-radius:17px;
+ border:1px solid var(--border);
+}
+
+.quote h2{
+ font-size:clamp(19px,3vw,28px);
+ line-height:1.6;
+}
+
+.quote span{color:var(--blue)}
+.quote p{font-size:11px;color:var(--muted);margin-top:17px}
+
+/* FOOTER */
+
+footer{
+ margin-top:80px;
+ padding:35px 15px;
+ text-align:center;
+ border-top:1px solid var(--border);
+ color:var(--muted);
+ font-size:11px;
+ line-height:2;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:800;
+ letter-spacing:-1px;
+}
+
+.logo span{color:var(--blue)}
+
+.print-btn{
+ margin-top:20px;
+ background:var(--blue);
+ color:#06131d;
+ border:0;
+ padding:12px 20px;
+ border-radius:9px;
+ font-weight:700;
+ font-size:12px;
+ cursor:pointer;
+}
+
+/* ANIMATIONS */
+
+.reveal{
+ opacity:0;
+ transform:translateY(22px);
+ transition:.7s;
+}
+
+.reveal.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px){
+ .hero{
+  grid-template-columns:1fr;
+  gap:28px;
+  padding-top:55px;
+ }
+ .visual{min-height:260px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+ .calculator{grid-template-columns:1fr}
+ .verdict{grid-template-columns:1fr}
+ .section{margin:48px 0}
+ .hero h1{letter-spacing:-1.5px}
+}
+
+@media print{
+ body{
+  background:white;
+  color:#111;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+ }
+ .hero-buttons,.print-btn{display:none}
+ .panel,.stat,.visual{break-inside:avoid}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<!-- HERO -->
+
+<section class="hero" id="overview">
+
+ <div>
+  <div class="pill">✦ PREMIUM CREDIT CARD GUIDE · 2026</div>
+
+  <h1>Amazon Pay<br><span>ICICI Bank.</span></h1>
+
+  <p>
+   A lifetime-free co-branded credit card by ICICI Bank
+   in association with Amazon Pay. Earn Amazon Pay
+   balance rewards on eligible shopping and payments.
+  </p>
+
+  <div class="hero-buttons">
+   <a href="#cashback" class="primary">Explore Cashback ↗</a>
+   <a href="#verdict" class="secondary">Final Verdict</a>
+  </div>
+ </div>
+
+ <div class="visual">
+  <div class="card-image">
+   <!-- ADD YOUR AMAZON PAY ICICI CARD IMAGE HERE -->
+   <img src="../images/amazonpay.png"
+        alt="Amazon Pay ICICI Credit Card">
+  </div>
+ </div>
+
+</section>
+
+<!-- QUICK STATS -->
+
+<div class="stats reveal">
+
+ <div class="stat">
+  <small>PRIME AMAZON SHOPPING</small>
+  <h2>5<span>%</span></h2>
+ </div>
+
+ <div class="stat">
+  <small>NON-PRIME SHOPPING</small>
+  <h2>3<span>%</span></h2>
+ </div>
+
+ <div class="stat">
+  <small>JOINING FEE</small>
+  <h2>₹0</h2>
+ </div>
+
+ <div class="stat">
+  <small>ANNUAL FEE</small>
+  <h2>₹0</h2>
+ </div>
+
+</div>
+
+<!-- OVERVIEW -->
+
+<section class="section reveal">
+
+ <div class="section-head">
+  <small>01 / CARD OVERVIEW</small>
+  <h2>Meet Amazon Pay ICICI</h2>
+  <p>A lifetime-free credit card focused on Amazon Pay rewards.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <div class="icon">🏦</div>
+   <h3>Issuing Bank</h3>
+   <p>ICICI Bank</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🛒</div>
+   <h3>Co-brand Partner</h3>
+   <p>Amazon Pay</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">💳</div>
+   <h3>Card Network</h3>
+   <p>Visa</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🎁</div>
+   <h3>Card Fee</h3>
+   <p>Lifetime Free – No joining or annual fee.</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p>Rewards are credited as Amazon Pay balance to the Amazon account linked with the card application, not directly to a bank account.</p>
+ </div>
+
+</section>
+
+<!-- CASHBACK -->
+
+<section class="section reveal" id="cashback">
+
+ <div class="section-head">
+  <small>02 / REWARD STRUCTURE</small>
+  <h2>Cashback & Rewards</h2>
+  <p>Reward rates depend on your Amazon Prime membership and transaction category.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <div class="icon">👑</div>
+   <h3>Prime Members</h3>
+   <h2 style="font-size:38px;color:var(--blue)">5%</h2>
+   <p>On eligible Amazon.in shopping purchases.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🛍️</div>
+   <h3>Non-Prime Members</h3>
+   <h2 style="font-size:38px;color:var(--blue)">3%</h2>
+   <p>On eligible Amazon.in shopping purchases.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">📱</div>
+   <h3>Digital Categories</h3>
+   <h2 style="font-size:38px;color:var(--blue)">2%</h2>
+   <p>Eligible gift cards, digital products, bill payments and recharges.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🌐</div>
+   <h3>Amazon Pay Partners</h3>
+   <h2 style="font-size:38px;color:var(--blue)">2%</h2>
+   <p>When using the eligible Login and Pay with Amazon payment flow.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">💳</div>
+   <h3>Other Eligible Spends</h3>
+   <h2 style="font-size:38px;color:var(--blue)">1%</h2>
+   <p>On other eligible domestic transactions outside Amazon.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">⛽</div>
+   <h3>Fuel Transactions</h3>
+   <h2 style="font-size:28px;color:var(--blue)">0%</h2>
+   <p>No rewards. Separate fuel surcharge waiver conditions may apply.</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p>ICICI describes the rewards programme as unlimited, with no stated overall earning cap. However, category exclusions and transaction-level conditions still apply.</p>
+ </div>
+
+</section>
+
+<!-- PRIME COMPARISON -->
+
+<section class="section reveal" id="prime">
+
+ <div class="section-head">
+  <small>03 / PRIME COMPARISON</small>
+  <h2>Prime vs Non-Prime</h2>
+  <p>Understand how Prime membership affects your rewards.</p>
+ </div>
+
+ <div class="panel table-wrap">
+
+  <table>
+   <tr>
+    <th>Spend Category</th>
+    <th>Prime</th>
+    <th>Non-Prime</th>
+   </tr>
+
+   <tr>
+    <td>Eligible Amazon.in Shopping</td>
+    <td>5%</td>
+    <td>3%</td>
+   </tr>
+
+   <tr>
+    <td>Digital Products & Gift Cards</td>
+    <td>2%</td>
+    <td>2%</td>
+   </tr>
+
+   <tr>
+    <td>Amazon Pay Partner Merchants</td>
+    <td>2%</td>
+    <td>2%</td>
+   </tr>
+
+   <tr>
+    <td>Other Eligible Spends</td>
+    <td>1%</td>
+    <td>1%</td>
+   </tr>
+
+   <tr>
+    <td>Fuel</td>
+    <td colspan="2">No rewards</td>
+   </tr>
+
+  </table>
+
+ </div>
+
+</section>
+
+<!-- EXAMPLES -->
+
+<section class="section reveal" id="examples">
+
+ <div class="section-head">
+  <small>04 / REWARD EXAMPLES</small>
+  <h2>How Much Can You Earn?</h2>
+ </div>
+
+ <div class="panel table-wrap">
+
+  <table>
+   <tr>
+    <th>Eligible Spending</th>
+    <th>Reward Rate</th>
+    <th>Reward</th>
+   </tr>
+
+   <tr>
+    <td>₹10,000 Amazon shopping (Prime)</td>
+    <td>5%</td>
+    <td>₹500</td>
+   </tr>
+
+   <tr>
+    <td>₹30,700 Amazon shopping (Prime)</td>
+    <td>5%</td>
+    <td>₹1,535</td>
+   </tr>
+
+   <tr>
+    <td>₹1,00,000 Amazon shopping (Prime)</td>
+    <td>5%</td>
+    <td>₹5,000</td>
+   </tr>
+
+   <tr>
+    <td>₹1,00,000 Amazon shopping (Non-Prime)</td>
+    <td>3%</td>
+    <td>₹3,000</td>
+   </tr>
+
+  </table>
+
+ </div>
+
+ <div class="highlight">
+  <p>The ₹5,000 example assumes the entire ₹1 lakh is eligible Amazon.in shopping. If spending is split across categories, each category earns its applicable rate.</p>
+ </div>
+
+</section>
+
+<!-- REWARD CREDIT -->
+
+<section class="section reveal" id="crediting">
+
+ <div class="section-head">
+  <small>05 / REWARD CREDITING</small>
+  <h2>When Do You Receive Cashback?</h2>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <div class="icon">📅</div>
+   <h3>Automatic Credit</h3>
+   <p>Rewards are automatically converted into Amazon Pay balance after the billing cycle.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">👤</div>
+   <h3>Linked Account</h3>
+   <p>Rewards are credited to the Amazon account linked to the card application.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">♾️</div>
+   <h3>Reward Expiry</h3>
+   <p>Rewards do not expire under the published programme description.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">💰</div>
+   <h3>Minimum Redemption</h3>
+   <p>No minimum reward redemption amount is stated.</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p>Even if another person uses your card, the reward is credited to the cardholder's linked Amazon account.</p>
+ </div>
+
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="section reveal" id="calculator">
+
+ <div class="section-head">
+  <small>06 / CASHBACK CALCULATOR</small>
+  <h2>Calculate Your Cashback</h2>
+  <p>Estimate your Amazon Pay rewards based on eligible spending.</p>
+ </div>
+
+ <div class="panel calculator">
+
+  <div>
+
+   <div class="calc-input">
+    <label>Eligible Spending Amount (₹)</label>
+    <input type="number" id="spending" value="10000" min="0">
+   </div>
+
+   <div class="calc-input">
+    <label>Spending Category</label>
+    <select id="category">
+     <option value="amazon">Amazon.in Shopping</option>
+     <option value="digital">Digital Products / Gift Cards</option>
+     <option value="partner">Amazon Pay Partner Merchant</option>
+     <option value="other">Other Eligible Domestic Spends</option>
+    </select>
+   </div>
+
+   <div class="calc-input">
+    <label>Prime Membership</label>
+    <select id="prime">
+     <option value="yes">Amazon Prime Member</option>
+     <option value="no">Non-Prime Member</option>
+    </select>
+   </div>
+
+  </div>
+
+  <div class="result">
+   <small>ESTIMATED AMAZON PAY REWARD</small>
+   <h2 id="total">₹500</h2>
+   <p id="rateText">Reward rate: 5%</p>
+   <p id="spendText">Eligible spend: ₹10,000</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p>Calculator assumes all entered spending qualifies for the selected category. Actual rewards depend on transaction classification, settlement and applicable terms.</p>
+ </div>
+
+</section>
+
+<!-- EXCLUSIONS -->
+
+<section class="section reveal" id="exclusions">
+
+ <div class="section-head">
+  <small>07 / IMPORTANT CONDITIONS</small>
+  <h2>Exclusions & Reward Rules</h2>
+  <p>Not every transaction earns the advertised cashback.</p>
+ </div>
+
+ <div class="panel">
+
+  <ul>
+   <li>Gold, silver and other precious metal purchases earn no rewards.</li>
+   <li>Tax-related payments earn no rewards.</li>
+   <li>Rent transactions earn no rewards.</li>
+   <li>Education payments are excluded under current programme terms.</li>
+   <li>Fuel transactions earn no rewards.</li>
+   <li>Amazon EMI purchases do not earn reward points.</li>
+   <li>Amazon digital products, gift cards, recharges and bill payments generally earn 2%, subject to exclusions.</li>
+   <li>Amazon Pay partner websites earn 2% through the eligible Login and Pay with Amazon method.</li>
+   <li>International transactions do not earn the general 1% reward.</li>
+  </ul>
+
+  <div class="highlight">
+   <p>A promotional instant discount on Amazon is separate from regular credit card rewards. Each offer has its own conditions.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- FEES -->
+
+<section class="section reveal" id="fees">
+
+ <div class="section-head">
+  <small>08 / FEES & CHARGES</small>
+  <h2>Fees & Other Charges</h2>
+ </div>
+
+ <div class="panel table-wrap">
+
+  <table>
+   <tr>
+    <th>Particulars</th>
+    <th>Published Details</th>
+   </tr>
+
+   <tr>
+    <td>Joining Fee</td>
+    <td>Nil</td>
+   </tr>
+
+   <tr>
+    <td>Annual / Renewal Fee</td>
+    <td>Nil</td>
+   </tr>
+
+   <tr>
+    <td>Forex Markup</td>
+    <td>1.99%</td>
+   </tr>
+
+   <tr>
+    <td>Interest on Revolving Balance</td>
+    <td>3.75% per month, as shown on ICICI product page</td>
+   </tr>
+
+   <tr>
+    <td>ATM Cash Withdrawal</td>
+    <td>3.75% monthly interest; cash advance fee may also apply</td>
+   </tr>
+
+   <tr>
+    <td>Late Payment Charges</td>
+    <td>₹100–₹1,300, depending on outstanding amount</td>
+   </tr>
+
+   <tr>
+    <td>Fuel Surcharge Waiver</td>
+    <td>1%, subject to bank terms and limits</td>
+   </tr>
+
+  </table>
+
+ </div>
+
+ <div class="highlight">
+  <p>Forex markup of 1.99% is stated as effective from 11 October 2025. GST and other applicable charges may apply. Check the latest ICICI MITC for exact slabs and charges.</p>
+ </div>
+
+</section>
+
+<!-- ELIGIBILITY -->
+
+<section class="section reveal" id="eligibility">
+
+ <div class="section-head">
+  <small>09 / ELIGIBILITY</small>
+  <h2>Who Can Apply?</h2>
+  <p>Published ICICI Bank criteria.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <div class="icon">🇮🇳</div>
+   <h3>Nationality</h3>
+   <h2 style="color:var(--blue)">Indian Citizen</h2>
+  </div>
+
+  <div class="panel">
+   <div class="icon">🎂</div>
+   <h3>Minimum Age</h3>
+   <h2 style="color:var(--blue)">21 Years</h2>
+  </div>
+
+  <div class="panel">
+   <div class="icon">👨‍💼</div>
+   <h3>Salaried Applicant</h3>
+   <h2 style="color:var(--blue)">₹30,000+</h2>
+   <p>Minimum monthly income.</p>
+  </div>
+
+  <div class="panel">
+   <div class="icon">💼</div>
+   <h3>Self-Employed</h3>
+   <h2 style="color:var(--blue)">₹30,000+</h2>
+   <p>Minimum monthly income.</p>
+  </div>
+
+ </div>
+
+ <div class="highlight">
+  <p><b>Important:</b> This is an invite-only programme. An offer may appear in an eligible Amazon account. Meeting the criteria does not guarantee approval. ICICI Bank makes the final decision.</p>
+ </div>
+
+ <div class="panel" style="margin-top:15px">
+  <h3>Documents Required</h3>
+  <ul>
+   <li>Identity proof.</li>
+   <li>Address proof.</li>
+   <li>Income proof, as requested by the bank.</li>
+   <li>PAN and KYC details.</li>
+  </ul>
+ </div>
+
+</section>
+
+<!-- APPLICATION -->
+
+<section class="section reveal" id="application">
+
+ <div class="section-head">
+  <small>10 / APPLICATION PROCESS</small>
+  <h2>How to Apply</h2>
+  <p>Application through Amazon and ICICI Bank.</p>
+ </div>
+
+ <div class="panel">
+
+  <div class="grid">
+
+   <div>
+    <h3>01. Open Amazon</h3>
+    <p>Open Amazon Shopping app or website and sign in.</p>
+   </div>
+
+   <div>
+    <h3>02. Find the Card</h3>
+    <p>Search Amazon Pay ICICI Bank Credit Card.</p>
+   </div>
+
+   <div>
+    <h3>03. Check Invitation</h3>
+    <p>Check whether an application offer is available for your account.</p>
+   </div>
+
+   <div>
+    <h3>04. Submit Details</h3>
+    <p>Enter personal, employment and income information.</p>
+   </div>
+
+   <div>
+    <h3>05. Complete KYC</h3>
+    <p>Complete PAN and verification steps requested by ICICI Bank.</p>
+   </div>
+
+   <div>
+    <h3>06. Approval</h3>
+    <p>Wait for bank approval and card issuance.</p>
+   </div>
+
+  </div>
+
+  <div class="highlight">
+   <p>A virtual card may become available before physical card delivery, depending on the bank's process.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- NETWORK -->
+
+<section class="section reveal" id="network">
+
+ <div class="section-head">
+  <small>11 / PAYMENT NETWORK</small>
+  <h2>Visa Network & UPI</h2>
+ </div>
+
+ <div class="panel">
+
+  <div class="icon">💳</div>
+
+  <h3>Visa Credit Card</h3>
+
+  <p>
+   The Amazon Pay ICICI Credit Card is issued on the Visa network.
+   It can be used at merchants accepting the applicable Visa credit card.
+  </p>
+
+  <div class="highlight">
+   <p>This is not a RuPay credit card. Therefore, it cannot be linked as a RuPay credit card for UPI merchant payments.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- PROS CONS -->
+
+<section class="section reveal" id="verdict">
+
+ <div class="section-head">
+  <small>12 / FINAL ANALYSIS</small>
+  <h2>Advantages & Limitations</h2>
+ </div>
+
+ <div class="verdict">
+
+  <div class="panel">
+   <div class="icon">👍</div>
+   <h3>Advantages</h3>
+   <ul>
+    <li>No joining or annual fee.</li>
+    <li>5% eligible Amazon shopping rewards for Prime members.</li>
+    <li>Unlimited, non-expiring rewards under programme terms.</li>
+    <li>2% at eligible Amazon Pay partner merchants.</li>
+    <li>Automatic monthly reward credit.</li>
+   </ul>
+  </div>
+
+  <div class="panel">
+   <div class="icon">⚠️</div>
+   <h3>Limitations</h3>
+   <ul>
+    <li>Invite-only application.</li>
+    <li>Not every Amazon transaction earns 5%.</li>
+    <li>Rewards are Amazon Pay balance, not bank cash.</li>
+    <li>1.99% forex markup.</li>
+    <li>No general 1% reward on international transactions.</li>
+    <li>No add-on card facility, according to ICICI FAQ.</li>
+   </ul>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- PRACTICAL TIPS -->
+
+<section class="section reveal" id="smart">
+
+ <div class="section-head">
+  <small>13 / SMART USAGE</small>
+  <h2>Important Things to Remember</h2>
+ </div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <h3>✓ Always Do</h3>
+   <ul>
+    <li>Pay Total Amount Due.</li>
+    <li>Pay before the due date.</li>
+    <li>Check cashback after each billing cycle.</li>
+    <li>Use the correct Amazon Pay payment flow.</li>
+    <li>Check product eligibility before purchasing.</li>
+   </ul>
+  </div>
+
+  <div class="panel">
+   <h3>✕ Avoid</h3>
+   <ul>
+    <li>Paying only Minimum Amount Due.</li>
+    <li>Cash withdrawals.</li>
+    <li>Unnecessary purchases for cashback.</li>
+    <li>Assuming every Amazon product earns 5%.</li>
+    <li>Ignoring forex and interest charges.</li>
+   </ul>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- QUOTE -->
+
+<section class="section reveal">
+
+ <div class="quote">
+  <h2>
+   "A credit card is a financial tool,<br>
+   <span>not extra income.</span>"
+  </h2>
+  <p>— CREDITVERSE FINANCIAL WISDOM</p>
+ </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+ <h2 class="logo">CREDIT<span>VERSE.</span></h2>
+
+ <p>Learn Smart. Spend Smart. Stay Financially Strong.</p>
+
+ <p>Independent educational guide · Research checked 08 December 2026.</p>
+
+ <p>Always verify the latest terms with ICICI Bank.</p>
+
+ <button class="print-btn" onclick="window.print()">
+  ↓ Save Guide as PDF
+ </button>
+
+ <p style="margin-top:20px">
+  © 2026 CreditVerse. All Rights Reserved.
+ </p>
+
+</footer>
+
+<script>
+
+// CASHBACK CALCULATOR
+
+const spending = document.getElementById('spending');
+const category = document.getElementById('category');
+const prime = document.getElementById('prime');
+
+function calculateCashback(){
+
+ const amount = Math.max(0,Number(spending.value)||0);
+
+ let cashbackRate = 0;
+
+ if(category.value === 'amazon'){
+  cashbackRate = prime.value === 'yes' ? 5 : 3;
+ }
+ else if(category.value === 'digital'){
+  cashbackRate = 2;
+ }
+ else if(category.value === 'partner'){
+  cashbackRate = 2;
+ }
+ else if(category.value === 'other'){
+  cashbackRate = 1;
+ }
+
+ const cashback = amount * cashbackRate / 100;
+
+ document.getElementById('total').textContent =
+  '₹'+cashback.toLocaleString('en-IN',{
+   maximumFractionDigits:2
+  });
+
+ document.getElementById('rateText').textContent =
+  'Reward rate: '+cashbackRate+'%';
+
+ document.getElementById('spendText').textContent =
+  'Eligible spend: ₹'+amount.toLocaleString('en-IN');
+
+}
+
+spending.addEventListener('input',calculateCashback);
+category.addEventListener('change',calculateCashback);
+prime.addEventListener('change',calculateCashback);
+
+calculateCashback();
+
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver(entries=>{
+
+ entries.forEach(entry=>{
+
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+  }
+
+ });
+
+},{threshold:.08});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+ observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
