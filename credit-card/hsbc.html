@@ -1,0 +1,1101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSBC Credit Cards | CREDITVERSE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#080d18;
+  --card:#111b2c;
+  --text:#f5f8ff;
+  --muted:#9baac0;
+  --blue:#00c8ff;
+  --border:rgba(255,255,255,.1);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,13,24,.93);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.logo span { color:var(--blue); }
+
+nav {
+  display:flex;
+  gap:23px;
+}
+
+nav a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+  transition:.3s;
+}
+
+nav a:hover { color:var(--blue); }
+
+.hero {
+  min-height:500px;
+  padding:90px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:40px;
+  background:
+    radial-gradient(ellipse at 80% 40%,#073b5a 0%,transparent 45%),
+    linear-gradient(120deg,#080d18,#101d30);
+}
+
+.hero-content { max-width:650px; }
+
+.tag {
+  display:inline-block;
+  color:var(--blue);
+  border:1px solid #00c8ff55;
+  padding:9px 15px;
+  border-radius:30px;
+  font-size:12px;
+  margin-bottom:23px;
+}
+
+h1 {
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.15;
+  margin-bottom:22px;
+}
+
+h1 span { color:var(--blue); }
+
+.hero p {
+  color:var(--muted);
+  line-height:1.8;
+  font-size:15px;
+}
+
+.btn {
+  display:inline-block;
+  margin-top:27px;
+  background:var(--blue);
+  color:#00111b;
+  text-decoration:none;
+  font-weight:700;
+  padding:14px 23px;
+  border-radius:9px;
+  transition:.3s;
+  border:none;
+  cursor:pointer;
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 30px #00c8ff44;
+}
+
+.bank-card {
+  width:310px;
+  height:195px;
+  flex-shrink:0;
+  border-radius:18px;
+  padding:25px;
+  background:linear-gradient(135deg,#252a35,#555e6d,#171c27);
+  color:white;
+  box-shadow:0 25px 70px #00c8ff35;
+  transform:rotate(7deg);
+  animation:float 4s ease-in-out infinite;
+  border:1px solid #ffffff33;
+}
+
+.bank-card small { font-size:11px; }
+
+.bank-card h2 {
+  margin-top:40px;
+  font-size:25px;
+}
+
+.bank-card p {
+  color:#d5eaff;
+  font-size:11px;
+  margin-top:12px;
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0) rotate(7deg); }
+  50% { transform:translateY(-17px) rotate(4deg); }
+}
+
+section { padding:75px 8%; }
+
+.section-title {
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.section-desc {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:35px;
+  line-height:1.8;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:15px;
+  transition:.35s;
+}
+
+.card:hover {
+  transform:translateY(-8px);
+  border-color:var(--blue);
+  box-shadow:0 12px 35px #00c8ff13;
+}
+
+.card-icon {
+  font-size:35px;
+  margin-bottom:18px;
+}
+
+.card h3 {
+  font-size:19px;
+  margin-bottom:13px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.card a:not(.btn) {
+  color:var(--blue);
+  text-decoration:none;
+  display:inline-block;
+  margin-top:20px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.price {
+  color:var(--blue);
+  font-size:22px;
+  font-weight:800;
+  margin:15px 0;
+}
+
+.feature-list {
+  list-style:none;
+  margin-top:17px;
+}
+
+.feature-list li {
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.feature-list li::before {
+  content:"✓ ";
+  color:var(--blue);
+  font-weight:bold;
+}
+
+.rule {
+  border-left:3px solid var(--blue);
+  background:var(--card);
+  padding:19px;
+  border-radius:8px;
+  margin-bottom:14px;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.rule strong { color:var(--blue); }
+
+.table-wrap {
+  overflow-x:auto;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:550px;
+}
+
+th,td {
+  text-align:left;
+  padding:17px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+th {
+  color:var(--blue);
+  background:var(--card);
+}
+
+td { color:var(--muted); }
+
+.faq {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-bottom:13px;
+  padding:20px;
+}
+
+.faq h3 {
+  font-size:15px;
+  margin-bottom:10px;
+}
+
+.faq p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.quote-box {
+  text-align:center;
+  padding:55px 25px;
+  background:linear-gradient(120deg,#102b45,#101b30);
+  border:1px solid var(--border);
+  border-radius:20px;
+}
+
+.quote-box h2 {
+  font-size:clamp(21px,4vw,32px);
+  line-height:1.5;
+}
+
+.quote-box p {
+  color:var(--blue);
+  margin-top:20px;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(30px);
+  transition:all .7s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.back {
+  color:var(--blue);
+  text-decoration:none;
+}
+
+@media(max-width:700px) {
+  header {
+    padding:16px 5%;
+    flex-wrap:wrap;
+    gap:15px;
+  }
+
+  nav {
+    gap:11px;
+    flex-wrap:wrap;
+  }
+
+  nav a { font-size:10px; }
+
+  .hero {
+    flex-direction:column;
+    text-align:center;
+    padding:75px 6%;
+  }
+
+  .bank-card {
+    margin:30px auto;
+    width:270px;
+  }
+
+  section { padding:55px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+  <div class="logo">
+    CREDIT<span>VERSE.</span>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#cards">Cards</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#eligibility">Eligibility</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+
+  <div class="hero-content">
+
+    <div class="tag">
+      HSBC BANK CREDIT CARD GUIDE
+    </div>
+
+    <h1>
+      Explore HSBC<br>
+      <span>Credit Cards.</span>
+    </h1>
+
+    <p>
+      Discover HSBC credit cards, cashback offers,
+      travel rewards, shopping benefits, annual fees
+      and eligibility requirements. Find the right card
+      according to your lifestyle and spending habits.
+    </p>
+
+    <a href="#cards" class="btn">
+      Explore HSBC Cards →
+    </a>
+
+  </div>
+
+  <div class="bank-card">
+
+    <small>HSBC BANK</small>
+
+    <h2>💳 CREDIT CARD</h2>
+
+    <p>GLOBAL LIFESTYLE • SMART REWARDS</p>
+
+  </div>
+
+</div>
+
+<!-- CREDIT CARDS -->
+
+<section id="cards" class="reveal">
+
+  <h2 class="section-title">
+    Popular HSBC Credit Cards
+  </h2>
+
+  <p class="section-desc">
+    Explore HSBC credit cards and understand their
+    benefits, rewards and annual fees.
+  </p>
+
+  <div class="grid">
+
+    <!-- HSBC LIVE PLUS -->
+
+    <div class="card">
+
+      <div class="card-icon">💸</div>
+
+      <h3>HSBC Live+ Credit Card</h3>
+
+      <p>
+        A cashback-focused credit card for dining,
+        food delivery, groceries, shopping and utilities.
+      </p>
+
+      <div class="price">
+        ₹999 + GST
+      </div>
+
+      <ul class="feature-list">
+        <li>10% accelerated cashback on eligible categories</li>
+        <li>Up to ₹1,200 cashback per month in that category</li>
+        <li>1.5% unlimited cashback on most other eligible spends</li>
+        <li>Travel and lifestyle benefits</li>
+      </ul>
+
+      <a href="hsbc/live+.html" class="btn">
+        View Full Details →
+      </a>
+
+      <a href="https://www.hsbc.bank.in/credit-cards/products/live-plus/"
+         target="_blank"
+         rel="noopener">
+        Official HSBC Website →
+      </a>
+
+    </div>
+
+    <!-- HSBC RUPAY CASHBACK -->
+
+    <div class="card">
+
+      <div class="card-icon">🛍️</div>
+
+      <h3>HSBC RuPay Cashback</h3>
+
+      <p>
+        A cashback-oriented RuPay credit card
+        with UPI payment convenience.
+      </p>
+
+      <div class="price">
+        ₹499 + GST
+      </div>
+
+      <ul class="feature-list">
+        <li>Cashback-oriented rewards</li>
+        <li>RuPay network benefits</li>
+        <li>Eligible UPI payments</li>
+        <li>Contactless payment facility</li>
+      </ul>
+
+      <a href="https://www.hsbc.bank.in/credit-cards/"
+         target="_blank"
+         rel="noopener">
+        Official Card Details →
+      </a>
+
+    </div>
+
+    <!-- HSBC TRAVEL ONE -->
+
+    <div class="card">
+
+      <div class="card-icon">✈️</div>
+
+      <h3>HSBC TravelOne</h3>
+
+      <p>
+        A travel-focused credit card offering
+        reward points, airline miles and travel privileges.
+      </p>
+
+      <div class="price">
+        ₹4,999 + GST
+      </div>
+
+      <ul class="feature-list">
+        <li>4 reward points per ₹100 on eligible travel spends</li>
+        <li>2 reward points per ₹100 on other eligible spends</li>
+        <li>Instant reward redemption with travel partners</li>
+        <li>Airport lounge access benefits</li>
+      </ul>
+
+      <a href="https://www.hsbc.bank.in/credit-cards/products/travelone/"
+         target="_blank"
+         rel="noopener">
+        Official Card Details →
+      </a>
+
+    </div>
+
+    <!-- HSBC PLATINUM -->
+
+    <div class="card">
+
+      <div class="card-icon">💳</div>
+
+      <h3>HSBC Visa Platinum</h3>
+
+      <p>
+        A credit card with reward points,
+        shopping offers and lifestyle privileges.
+      </p>
+
+      <div class="price">
+        Lifetime Free
+      </div>
+
+      <ul class="feature-list">
+        <li>Nil joining fee</li>
+        <li>Nil annual fee</li>
+        <li>2 reward points per ₹150 spent</li>
+        <li>Selected shopping and lifestyle offers</li>
+      </ul>
+
+      <a href="https://www.hsbc.bank.in/credit-cards/"
+         target="_blank"
+         rel="noopener">
+        Official Card Details →
+      </a>
+
+    </div>
+
+    <!-- HSBC PREMIER -->
+
+    <div class="card">
+
+      <div class="card-icon">👑</div>
+
+      <h3>HSBC Premier</h3>
+
+      <p>
+        A premium credit card designed for eligible
+        HSBC Premier banking customers.
+      </p>
+
+      <div class="price">
+        ₹12,000 Joining Fee
+      </div>
+
+      <ul class="feature-list">
+        <li>Premium lifestyle privileges</li>
+        <li>Travel-related benefits</li>
+        <li>Reward programme</li>
+        <li>Premier customer eligibility</li>
+      </ul>
+
+      <a href="https://www.hsbc.bank.in/credit-cards/"
+         target="_blank"
+         rel="noopener">
+        Official Card Details →
+      </a>
+
+    </div>
+
+    <!-- MORE CARDS -->
+
+    <div class="card">
+
+      <div class="card-icon">🏦</div>
+
+      <h3>More HSBC Cards</h3>
+
+      <p>
+        Explore other HSBC credit cards,
+        including RuPay Platinum and Taj co-branded cards.
+      </p>
+
+      <div class="price">
+        Multiple Options
+      </div>
+
+      <ul class="feature-list">
+        <li>RuPay Platinum</li>
+        <li>Taj co-branded card</li>
+        <li>Travel credit cards</li>
+        <li>Premium credit cards</li>
+      </ul>
+
+      <a href="https://www.hsbc.bank.in/credit-cards/"
+         target="_blank"
+         rel="noopener">
+        View All Cards →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- BENEFITS -->
+
+<section id="benefits" class="reveal">
+
+  <h2 class="section-title">
+    HSBC Credit Card Benefits
+  </h2>
+
+  <p class="section-desc">
+    Benefits depend on your selected HSBC card
+    and the applicable terms and conditions.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">💸</div>
+      <h3>Cashback Rewards</h3>
+      <p>
+        Selected HSBC cards offer cashback on eligible
+        shopping, dining and everyday transactions.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">✈️</div>
+      <h3>Travel Privileges</h3>
+      <p>
+        Selected cards offer airport lounge access,
+        travel rewards and airline partner benefits.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎁</div>
+      <h3>Reward Points</h3>
+      <p>
+        Earn reward points on eligible purchases
+        and redeem them according to card rules.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🛒</div>
+      <h3>Shopping Offers</h3>
+      <p>
+        Access eligible shopping discounts,
+        merchant offers and lifestyle privileges.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COMPARISON -->
+
+<section class="reveal">
+
+  <h2 class="section-title">
+    HSBC Card Comparison
+  </h2>
+
+  <p class="section-desc">
+    Compare selected HSBC credit cards and their
+    published membership fees.
+  </p>
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Features</th>
+          <th>Live+</th>
+          <th>TravelOne</th>
+          <th>Platinum</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Joining Fee</td>
+          <td>₹999</td>
+          <td>₹4,999</td>
+          <td>Nil</td>
+        </tr>
+
+        <tr>
+          <td>Annual Fee</td>
+          <td>₹999</td>
+          <td>₹4,999</td>
+          <td>Nil</td>
+        </tr>
+
+        <tr>
+          <td>Primary Benefit</td>
+          <td>Cashback</td>
+          <td>Travel Rewards</td>
+          <td>Reward Points</td>
+        </tr>
+
+        <tr>
+          <td>Fee Waiver</td>
+          <td>₹2 lakh annual spends</td>
+          <td>₹8 lakh annual spends</td>
+          <td>Not Applicable</td>
+        </tr>
+
+        <tr>
+          <td>Best For</td>
+          <td>Everyday Spending</td>
+          <td>Frequent Travellers</td>
+          <td>Everyday Rewards</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <p class="section-desc" style="margin-top:18px">
+    All fees exclude applicable GST. Fee waiver conditions,
+    reward exclusions and card terms may change.
+    Always check the latest official schedule.
+  </p>
+
+</section>
+
+<!-- ELIGIBILITY -->
+
+<section id="eligibility" class="reveal">
+
+  <h2 class="section-title">
+    HSBC Credit Card Eligibility
+  </h2>
+
+  <p class="section-desc">
+    Eligibility requirements vary by card.
+    The following age and income requirements are
+    published for selected HSBC cards such as Live+.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">👤</div>
+      <h3>Age</h3>
+      <p>
+        For selected cards, salaried applicants:
+        18–65 years. Self-employed applicants:
+        25–65 years.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💼</div>
+      <h3>Employment</h3>
+      <p>
+        Salaried and self-employed applicants
+        may apply subject to individual card criteria.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Credit History</h3>
+      <p>
+        The bank may evaluate your credit score,
+        repayment history and existing obligations.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💵</div>
+      <h3>Income</h3>
+      <p>
+        For selected cards, published minimum income
+        is ₹6 lakh annually for salaried applicants
+        and ₹12 lakh for self-employed applicants.
+      </p>
+    </div>
+
+  </div>
+
+  <p class="section-desc" style="margin-top:20px">
+    Note: These are not universal requirements for
+    every HSBC card. Check the individual card's
+    eligibility page before applying.
+  </p>
+
+</section>
+
+<!-- DOCUMENTS -->
+
+<section class="reveal">
+
+  <h2 class="section-title">
+    Documents Required
+  </h2>
+
+  <p class="section-desc">
+    HSBC may request documents depending on your
+    application and verification requirements.
+  </p>
+
+  <div class="rule">
+    01. <strong>PAN Card:</strong>
+    Permanent Account Number for financial verification.
+  </div>
+
+  <div class="rule">
+    02. <strong>Identity Proof:</strong>
+    Aadhaar or another accepted identity document.
+  </div>
+
+  <div class="rule">
+    03. <strong>Address Proof:</strong>
+    Accepted proof of residential address.
+  </div>
+
+  <div class="rule">
+    04. <strong>Income Proof:</strong>
+    Latest salary slip or other accepted income documents.
+  </div>
+
+</section>
+
+<!-- PROS AND CONS -->
+
+<section class="reveal">
+
+  <h2 class="section-title">
+    Pros & Cons
+  </h2>
+
+  <p class="section-desc">
+    Important points to consider before choosing
+    an HSBC credit card.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <div class="card-icon">👍</div>
+
+      <h3>Advantages</h3>
+
+      <ul class="feature-list">
+        <li>Cashback-focused card options</li>
+        <li>Travel reward programmes</li>
+        <li>Selected airport lounge benefits</li>
+        <li>RuPay credit card options</li>
+        <li>Premium lifestyle privileges</li>
+      </ul>
+
+    </div>
+
+    <div class="card">
+
+      <div class="card-icon">⚠️</div>
+
+      <h3>Things to Consider</h3>
+
+      <ul class="feature-list">
+        <li>Joining and annual fees on selected cards</li>
+        <li>Cashback category exclusions</li>
+        <li>Reward redemption conditions</li>
+        <li>Interest on unpaid balances</li>
+        <li>Income and location eligibility</li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq" class="reveal">
+
+  <h2 class="section-title">
+    Frequently Asked Questions
+  </h2>
+
+  <p class="section-desc">
+    Common questions about HSBC Bank credit cards.
+  </p>
+
+  <div class="faq">
+
+    <h3>1. Which HSBC credit card is best?</h3>
+
+    <p>
+      It depends on your spending habits.
+      Live+ focuses on cashback, while TravelOne
+      is designed for travel rewards.
+    </p>
+
+  </div>
+
+  <div class="faq">
+
+    <h3>2. Is HSBC Live+ a cashback credit card?</h3>
+
+    <p>
+      Yes. It offers accelerated cashback on selected
+      categories and cashback on other eligible spends,
+      subject to exclusions and monthly limits.
+    </p>
+
+  </div>
+
+  <div class="faq">
+
+    <h3>3. Is HSBC Platinum lifetime free?</h3>
+
+    <p>
+      The HSBC Visa Platinum card currently has
+      nil joining and annual fees according to
+      its published fee schedule.
+    </p>
+
+  </div>
+
+  <div class="faq">
+
+    <h3>4. Can students apply for HSBC credit cards?</h3>
+
+    <p>
+      Applicants must satisfy the individual card's
+      age, income and other eligibility requirements.
+      Being a student alone does not guarantee approval.
+    </p>
+
+  </div>
+
+  <div class="faq">
+
+    <h3>5. Does HSBC provide airport lounge access?</h3>
+
+    <p>
+      Selected HSBC cards provide airport lounge
+      benefits. The number of visits and eligibility
+      conditions differ by card.
+    </p>
+
+  </div>
+
+  <div class="faq">
+
+    <h3>6. How can I apply for an HSBC credit card?</h3>
+
+    <p>
+      Visit the official HSBC India credit card website,
+      select your preferred card and complete the
+      application process.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- OFFICIAL WEBSITE -->
+
+<section class="reveal">
+
+  <div class="quote-box">
+
+    <h2>
+      Choose Your Card.<br>
+      Travel More. Save More.
+    </h2>
+
+    <p>
+      Compare HSBC credit cards and select
+      the right option for your spending needs.
+    </p>
+
+    <a class="btn"
+       href="https://www.hsbc.bank.in/credit-cards/"
+       target="_blank"
+       rel="noopener">
+
+       Visit Official HSBC Website →
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h2>
+    CREDIT<span style="color:#00c8ff">VERSE.</span>
+  </h2>
+
+  <p>
+    Learn Smart. Spend Smart. Stay Financially Strong.
+  </p>
+
+  <p>
+    <a class="back" href="index.html">
+      ← Back to Homepage
+    </a>
+  </p>
+
+  <p>
+    © 2026 CreditVerse. All Rights Reserved.
+  </p>
+
+  <p>
+    CREDITVERSE is an independent educational platform
+    and is not affiliated with HSBC Bank.
+  </p>
+
+  <p>
+    Verify all product details with HSBC before applying.
+  </p>
+
+</footer>
+
+<script>
+
+// Scroll Reveal Animation
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if(entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+
+  });
+
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>

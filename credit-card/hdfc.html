@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HDFC Credit Cards | CREDITVERSE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#080d18;
+  --card:#111b2c;
+  --text:#f5f8ff;
+  --muted:#9baac0;
+  --blue:#00c8ff;
+  --border:rgba(255,255,255,.1);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,13,24,.93);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.logo span {
+  color:var(--blue);
+}
+
+nav {
+  display:flex;
+  gap:23px;
+}
+
+nav a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+  transition:.3s;
+}
+
+nav a:hover {
+  color:var(--blue);
+}
+
+.hero {
+  min-height:500px;
+  padding:90px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:40px;
+  background:
+    radial-gradient(ellipse at 80% 40%,#073b5a 0%,transparent 45%),
+    linear-gradient(120deg,#080d18,#101d30);
+}
+
+.hero-content {
+  max-width:650px;
+}
+
+.tag {
+  display:inline-block;
+  color:var(--blue);
+  border:1px solid #00c8ff55;
+  padding:9px 15px;
+  border-radius:30px;
+  font-size:12px;
+  margin-bottom:23px;
+}
+
+h1 {
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.15;
+  margin-bottom:22px;
+}
+
+h1 span {
+  color:var(--blue);
+}
+
+.hero p {
+  color:var(--muted);
+  line-height:1.8;
+  font-size:15px;
+}
+
+.btn {
+  display:inline-block;
+  margin-top:27px;
+  background:var(--blue);
+  color:#00111b;
+  text-decoration:none;
+  font-weight:700;
+  padding:14px 23px;
+  border-radius:9px;
+  transition:.3s;
+  border:none;
+  cursor:pointer;
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 30px #00c8ff44;
+}
+
+.bank-card {
+  width:310px;
+  height:195px;
+  flex-shrink:0;
+  border-radius:18px;
+  padding:25px;
+  background:linear-gradient(135deg,#a6a6a6,#f7f7f7,#777);
+  color:#172235;
+  box-shadow:0 25px 70px #00c8ff35;
+  transform:rotate(7deg);
+  animation:float 4s ease-in-out infinite;
+}
+
+.bank-card small {
+  font-size:11px;
+}
+
+.bank-card h2 {
+  margin-top:40px;
+  font-size:25px;
+}
+
+.bank-card p {
+  color:#25364b;
+  font-size:11px;
+  margin-top:12px;
+}
+
+@keyframes float {
+  0%,100% {
+    transform:translateY(0) rotate(7deg);
+  }
+  50% {
+    transform:translateY(-17px) rotate(4deg);
+  }
+}
+
+section {
+  padding:75px 8%;
+}
+
+.section-title {
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.section-desc {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:35px;
+  line-height:1.8;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:15px;
+  transition:.35s;
+}
+
+.card:hover {
+  transform:translateY(-8px);
+  border-color:var(--blue);
+  box-shadow:0 12px 35px #00c8ff13;
+}
+
+.card-icon {
+  font-size:35px;
+  margin-bottom:18px;
+}
+
+.card h3 {
+  font-size:19px;
+  margin-bottom:13px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.card a:not(.btn) {
+  color:var(--blue);
+  text-decoration:none;
+  display:inline-block;
+  margin-top:20px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.price {
+  color:var(--blue);
+  font-size:22px;
+  font-weight:800;
+  margin:15px 0;
+}
+
+.feature-list {
+  list-style:none;
+  margin-top:17px;
+}
+
+.feature-list li {
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.feature-list li::before {
+  content:"✓ ";
+  color:var(--blue);
+  font-weight:bold;
+}
+
+.rule {
+  border-left:3px solid var(--blue);
+  background:var(--card);
+  padding:19px;
+  border-radius:8px;
+  margin-bottom:14px;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.rule strong {
+  color:var(--blue);
+}
+
+.table-wrap {
+  overflow-x:auto;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:550px;
+}
+
+th,td {
+  text-align:left;
+  padding:17px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+th {
+  color:var(--blue);
+  background:var(--card);
+}
+
+td {
+  color:var(--muted);
+}
+
+.faq {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-bottom:13px;
+  padding:20px;
+}
+
+.faq h3 {
+  font-size:15px;
+  margin-bottom:10px;
+}
+
+.faq p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.quote-box {
+  text-align:center;
+  padding:55px 25px;
+  background:linear-gradient(120deg,#102b45,#101b30);
+  border:1px solid var(--border);
+  border-radius:20px;
+}
+
+.quote-box h2 {
+  font-size:clamp(21px,4vw,32px);
+  line-height:1.5;
+}
+
+.quote-box p {
+  color:var(--blue);
+  margin-top:20px;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(30px);
+  transition:all .7s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.back {
+  color:var(--blue);
+  text-decoration:none;
+}
+
+@media(max-width:700px) {
+
+  header {
+    padding:16px 5%;
+    flex-wrap:wrap;
+    gap:15px;
+  }
+
+  nav {
+    gap:11px;
+    flex-wrap:wrap;
+  }
+
+  nav a {
+    font-size:10px;
+  }
+
+  .hero {
+    flex-direction:column;
+    text-align:center;
+    padding:75px 6%;
+  }
+
+  .bank-card {
+    margin:30px auto;
+    width:270px;
+  }
+
+  section {
+    padding:55px 6%;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+  <div class="logo">
+    CREDIT<span>VERSE.</span>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#cards">Cards</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#eligibility">Eligibility</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+
+  <div class="hero-content">
+
+    <div class="tag">
+      HDFC BANK CREDIT CARD GUIDE
+    </div>
+
+    <h1>
+      Explore HDFC<br>
+      <span>Credit Cards.</span>
+    </h1>
+
+    <p>
+      Discover HDFC Bank credit cards, cashback offers,
+      reward points, annual fees, eligibility requirements
+      and benefits. Choose a card according to your
+      spending habits and financial needs.
+    </p>
+
+    <a href="#cards" class="btn">
+      Explore HDFC Cards →
+    </a>
+
+  </div>
+
+  <div class="bank-card">
+
+    <small>HDFC BANK</small>
+
+    <h2>💳 CREDIT CARD</h2>
+
+    <p>SMART SPENDING • SMART REWARDS</p>
+
+  </div>
+
+</div>
+
+<!-- CREDIT CARDS -->
+
+<section id="cards" class="reveal">
+
+  <h2 class="section-title">
+    Popular HDFC Credit Cards
+  </h2>
+
+  <p class="section-desc">
+    Explore popular HDFC credit cards and understand
+    their features before applying.
+  </p>
+
+  <div class="grid">
+
+    <!-- HDFC MILLENNIA -->
+
+    <div class="card">
+
+      <div class="card-icon">🛍️</div>
+
+      <h3>HDFC Millennia</h3>
+
+      <p>
+        A cashback-focused credit card for online shopping,
+        entertainment and everyday spending.
+      </p>
+
+      <div class="price">
+        ₹1,000 + GST
+      </div>
+
+      <ul class="feature-list">
+        <li>5% cashback on eligible online merchants</li>
+        <li>1% cashback on other eligible spends</li>
+        <li>Welcome CashPoints</li>
+        <li>Quarterly milestone vouchers</li>
+      </ul>
+
+      <!-- ATTACHED MILLENNIA PAGE -->
+
+      <a href="hdfc/hdfcmillennia.html" class="btn">
+        View Full Details →
+      </a>
+
+    </div>
+
+    <!-- MONEYBACK PLUS -->
+
+    <div class="card">
+
+      <div class="card-icon">💰</div>
+
+      <h3>HDFC MoneyBack+</h3>
+
+      <p>
+        A rewards-focused card for everyday shopping
+        and selected online merchants.
+      </p>
+
+      <div class="price">
+        ₹500 + GST
+      </div>
+
+      <ul class="feature-list">
+        <li>10X CashPoints on selected merchants</li>
+        <li>2 CashPoints per ₹150 on other eligible spends</li>
+        <li>Quarterly gift voucher benefit</li>
+        <li>Welcome CashPoints</li>
+      </ul>
+
+      <a href="https://www.hdfcbank.com/personal/pay/cards/credit-cards"
+         target="_blank"
+         rel="noopener">
+        Official Card Details →
+      </a>
+
+    </div>
+
+    <!-- REGALIA GOLD -->
+
+    <div class="card">
+
+      <div class="card-icon">✈️</div>
+
+      <h3>HDFC Regalia Gold</h3>
+
+      <p>
+        A premium lifestyle and travel-oriented credit
+        card. Explore its latest reward and travel benefits.
+      </p>
+
+      <div class="price">
+        Check Official Fees
+      </div>
+
+      <ul class="feature-list">
+        <li>Premium lifestyle benefits</li>
+        <li>Travel-related rewards</li>
+        <li>Reward point programme</li>
+        <li>Eligibility-based approval</li>
+      </ul>
+
+      <a href="https://www.hdfcbank.com/personal/pay/cards/credit-cards"
+         target="_blank"
+         rel="noopener">
+        Explore HDFC Cards →
+      </a>
+
+    </div>
+
+    <!-- OTHER CARDS -->
+
+    <div class="card">
+
+      <div class="card-icon">🏦</div>
+
+      <h3>Other HDFC Cards</h3>
+
+      <p>
+        Explore additional shopping, travel, cashback
+        and premium credit card options.
+      </p>
+
+      <div class="price">
+        Multiple Options
+      </div>
+
+      <ul class="feature-list">
+        <li>Shopping cards</li>
+        <li>Travel cards</li>
+        <li>Co-branded cards</li>
+        <li>Premium credit cards</li>
+      </ul>
+
+      <a href="https://www.hdfcbank.com/personal/pay/cards/credit-cards"
+         target="_blank"
+         rel="noopener">
+        View All Cards →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- BENEFITS -->
+
+<section id="benefits" class="reveal">
+
+  <h2 class="section-title">
+    HDFC Credit Card Benefits
+  </h2>
+
+  <p class="section-desc">
+    Benefits vary according to the selected credit card
+    and its applicable terms and conditions.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">🎁</div>
+      <h3>Reward Points</h3>
+      <p>
+        Earn reward points on eligible transactions
+        and redeem them according to card rules.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💸</div>
+      <h3>Cashback</h3>
+      <p>
+        Selected HDFC cards provide cashback on
+        eligible online and offline transactions.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">✈️</div>
+      <h3>Travel Benefits</h3>
+      <p>
+        Selected cards offer travel-related benefits,
+        subject to applicable conditions.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🛒</div>
+      <h3>Shopping Offers</h3>
+      <p>
+        Enjoy eligible merchant discounts and
+        special shopping offers.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COMPARISON -->
+
+<section class="reveal">
+
+  <h2 class="section-title">
+    HDFC Card Comparison
+  </h2>
+
+  <p class="section-desc">
+    Quick comparison of two popular HDFC credit cards.
+  </p>
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Features</th>
+          <th>Millennia</th>
+          <th>MoneyBack+</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Joining Fee</td>
+          <td>₹1,000 + GST</td>
+          <td>₹500 + GST</td>
+        </tr>
+
+        <tr>
+          <td>Renewal Fee</td>
+          <td>₹1,000 + GST</td>
+          <td>₹500 + GST</td>
+        </tr>
+
+        <tr>
+          <td>Online Benefits</td>
+          <td>Cashback on selected merchants</td>
+          <td>CashPoints on selected merchants</td>
+        </tr>
+
+        <tr>
+          <td>Other Eligible Spends</td>
+          <td>Cashback</td>
+          <td>CashPoints</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <p class="section-desc" style="margin-top:18px">
+    Note: Fees, exclusions and benefits are subject to
+    the bank's latest terms.
+  </p>
+
+</section>
+
+<!-- ELIGIBILITY -->
+
+<section id="eligibility" class="reveal">
+
+  <h2 class="section-title">
+    Eligibility Criteria
+  </h2>
+
+  <p class="section-desc">
+    HDFC Bank evaluates applications based on the
+    applicant's profile and selected card.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">👤</div>
+      <h3>Age</h3>
+      <p>
+        Age requirements depend on the selected card
+        and applicant category.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💼</div>
+      <h3>Employment</h3>
+      <p>
+        Salaried and self-employed applicants may
+        have different income requirements.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Credit History</h3>
+      <p>
+        The bank may assess your credit score,
+        repayment history and existing obligations.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💵</div>
+      <h3>Income</h3>
+      <p>
+        Income eligibility varies depending on the
+        selected card and bank policy.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- DOCUMENTS -->
+
+<section class="reveal">
+
+  <h2 class="section-title">
+    Documents Required
+  </h2>
+
+  <p class="section-desc">
+    The bank may request documents depending on your
+    application and verification requirements.
+  </p>
+
+  <div class="rule">
+    01. <strong>PAN Card:</strong>
+    PAN details for identity and financial verification.
+  </div>
+
+  <div class="rule">
+    02. <strong>Identity Proof:</strong>
+    Aadhaar or another accepted identity document.
+  </div>
+
+  <div class="rule">
+    03. <strong>Address Proof:</strong>
+    An accepted document verifying your residential address.
+  </div>
+
+  <div class="rule">
+    04. <strong>Income Proof:</strong>
+    Salary slips, bank statements or ITR, as applicable.
+  </div>
+
+</section>
+
+<!-- PROS AND CONS -->
+
+<section class="reveal">
+
+  <h2 class="section-title">
+    Pros & Cons
+  </h2>
+
+  <p class="section-desc">
+    Things to consider before choosing an HDFC credit card.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <div class="card-icon">👍</div>
+
+      <h3>Advantages</h3>
+
+      <ul class="feature-list">
+        <li>Multiple card categories</li>
+        <li>Cashback and reward programmes</li>
+        <li>Shopping and travel offers</li>
+        <li>Different fee options</li>
+        <li>Online card management</li>
+      </ul>
+
+    </div>
+
+    <div class="card">
+
+      <div class="card-icon">⚠️</div>
+
+      <h3>Things to Consider</h3>
+
+      <ul class="feature-list">
+        <li>Annual and joining fees</li>
+        <li>Cashback exclusions</li>
+        <li>Reward redemption conditions</li>
+        <li>Interest on unpaid balances</li>
+        <li>Eligibility requirements</li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq" class="reveal">
+
+  <h2 class="section-title">
+    Frequently Asked Questions
+  </h2>
+
+  <p class="section-desc">
+    Common questions about HDFC Bank credit cards.
+  </p>
+
+  <div class="faq">
+    <h3>1. What is the best HDFC credit card?</h3>
+    <p>
+      It depends on your spending habits. Millennia
+      focuses on cashback, while MoneyBack+ focuses
+      on CashPoints for selected purchases.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>2. Can students apply for an HDFC credit card?</h3>
+    <p>
+      Students may explore secured credit cards against
+      a fixed deposit, subject to bank eligibility and policies.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>3. What is the minimum age?</h3>
+    <p>
+      The age requirement depends on the selected card.
+      Check official product eligibility conditions.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>4. Does HDFC provide lifetime-free credit cards?</h3>
+    <p>
+      Some offers may provide lifetime-free cards.
+      Availability depends on the specific offer.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>5. How can I check my application status?</h3>
+    <p>
+      Use the official HDFC Bank website or contact
+      the bank through its official customer support.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>6. How can I avoid credit card interest?</h3>
+    <p>
+      Pay the total amount due by the payment due date
+      and avoid carrying unpaid balances.
+    </p>
+  </div>
+
+</section>
+
+<!-- OFFICIAL WEBSITE -->
+
+<section class="reveal">
+
+  <div class="quote-box">
+
+    <h2>
+      Choose Your Card.<br>
+      Spend Smart. Save More.
+    </h2>
+
+    <p>
+      Always check the latest fees, benefits and
+      eligibility before applying.
+    </p>
+
+    <a class="btn"
+       href="https://www.hdfcbank.com/personal/pay/cards/credit-cards"
+       target="_blank"
+       rel="noopener">
+
+       Visit Official HDFC Website →
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h2>
+    CREDIT<span style="color:#00c8ff">VERSE.</span>
+  </h2>
+
+  <p>
+    Learn Smart. Spend Smart. Stay Financially Strong.
+  </p>
+
+  <p>
+    <a class="back" href="index.html">
+      ← Back to Homepage
+    </a>
+  </p>
+
+  <p>
+    © 2026 CreditVerse. All Rights Reserved.
+  </p>
+
+  <p>
+    CREDITVERSE is an independent educational platform
+    and is not affiliated with HDFC Bank.
+  </p>
+
+  <p>
+    Verify all product details with the issuing bank.
+  </p>
+
+</footer>
+
+<script>
+
+// Scroll Reveal Animation
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if(entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+
+  });
+
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
